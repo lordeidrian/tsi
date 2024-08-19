@@ -1,0 +1,319 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
+use App\Models\Ciudades;
+use App\Models\Agencias;
+use App\Models\User;
+use App\Models\Choferes;
+use App\Models\Agendamiento;
+
+class BackController extends Controller
+{
+    public function vistaAgencias(Request $request) {
+        $ciudad = DB::table('ciudades')
+        ->orderBy('nombre', 'ASC')
+        ->get();
+
+        $agencia = DB::table('agencias')
+        ->orderBy('nombre', 'ASC')
+        ->get();
+
+        return view('back.agencias.vistaAgencias', compact('ciudad', 'agencia'));
+    }
+
+    public function agregarAgencias(Request $request) 
+    {
+        if(($request->direccion == null) || ($request->direccion == 'null')) {
+            $direccion = 'nn';
+        } else {
+            $direccion = $request->direccion;
+        }
+
+        if(($request->barrio == null) || ($request->barrio == 'null')) {
+            $barrio = 'nn';
+        } else {
+            $barrio = $request->barrio;
+        }
+
+        $agencia = new Agencias(); 
+        $agencia->ciudad_id = $request->ciudad;
+        $agencia->nombre = $request->nombre;
+        $agencia->direccion = $direccion;
+        $agencia->barrio = $barrio;
+        $agencia->forma = $request->forma;
+        $agencia->dia_de_entrega = $request->dia;
+        $agencia->lunes_viernes = $request->lunesViernes;
+        $agencia->sabado = $request->sabado;
+        $agencia->telefono = $request->telefono;
+        $agencia->mapa = $request->mapa;
+        $agencia->save();
+    }
+
+    public function enviarEditarAgencia(Request $request) 
+    {
+        $agencia = DB::table('agencias')
+        ->where('id', '=', $request->id)
+        ->first(); 
+
+        return compact('agencia');
+    }
+
+    public function editarAgencias(Request $request) 
+    {
+        if(($request->direccion == null) || ($request->direccion == 'null')) {
+            $direccion = 'nn';
+        } else {
+            $direccion = $request->direccion;
+        }
+
+        if(($request->barrio == null) || ($request->barrio == 'null')) {
+            $barrio = 'nn';
+        } else {
+            $barrio = $request->barrio;
+        }
+
+        $agencia = Agencias::whereid($request->id)->firstOrFail(); 
+        $agencia->ciudad_id = $request->ciudad;
+        $agencia->nombre = $request->nombre;
+        $agencia->direccion = $direccion;
+        $agencia->barrio = $barrio;
+        $agencia->forma = $request->forma;
+        $agencia->dia_de_entrega = $request->dia;
+        $agencia->lunes_viernes = $request->lunesViernes;
+        $agencia->sabado = $request->sabado;
+        $agencia->telefono = $request->telefono;
+        $agencia->mapa = $request->mapa;
+        $agencia->save();
+    }
+
+    public function eliminarAgencia(Request $request) 
+    {
+        $agencia = Agencias::whereid($request->id)->firstOrFail(); 
+        $agencia->delete();
+    }
+
+    public function vistaAgendamientos(Request $request) 
+    {
+        $agendamiento = DB::table('agendamiento')
+        ->orderBy('fecha', 'ASC')
+        ->paginate(2);
+
+        $chofer = DB::table('choferes')
+        ->orderBy('nombre', 'ASC')
+        ->get();
+
+        return view('back.agendamiento.vistaAgendamientos', compact('agendamiento', 'chofer'));
+    }
+
+    public function buscarAgendamientos(Request $request) 
+    {
+        if(($request->nombre == null) || ($request->nombre == 'null')) {
+            if(auth()->user()->perfil == 'SUPERADMIN') {
+                $agendamiento = DB::table('agendamiento')
+                ->orderBy('fecha', 'ASC')
+                ->paginate(10);
+            }else {
+                $agendamiento = DB::table('agendamiento')
+                ->where('ciudad', 'LIKE', '%'.auth()->user()->zona.'%')
+                ->orderBy('fecha', 'ASC')
+                ->paginate(10);
+            }
+            
+        } else {
+            if(auth()->user()->perfil == 'SUPERADMIN') {
+                $agendamiento = DB::table('agendamiento')
+                ->where('nombre', 'LIKE', '%'.$request->nombre.'%')
+                ->orWhere('telefono', 'LIKE', '%'.$request->nombre.'%')
+                ->orderBy('fecha', 'ASC')
+                ->paginate(10);
+            } else {
+                $agendamiento = DB::table('agendamiento')
+                ->where('ciudad', 'LIKE', '%'.auth()->user()->zona.'%')
+                ->where('nombre', 'LIKE', '%'.$request->nombre.'%')
+                ->orWhere('telefono', 'LIKE', '%'.$request->nombre.'%')
+                ->orderBy('fecha', 'ASC')
+                ->paginate(10);
+            }
+            
+        }
+        
+
+        return view('back.agendamiento.tablaAgendamiento', compact('agendamiento'));
+    }
+
+    public function agrgarChofer(Request $request) 
+    {
+        $chofer = new Choferes();
+        $chofer->nombre = $request->nombre;
+        $chofer->telefono = $request->telefono;
+        $chofer->nro = $request->nro;
+        $chofer->save();
+    }
+
+    public function modificarChoferes(Request $request) 
+    {
+        //dd($request->toarray());
+        $chofer = Choferes::whereid($request->id)->firstOrFail();
+        if($request->tipo == 'telefono') {
+            $chofer->telefono = $request->valor;
+        } elseif($request->tipo == 'nombre') {
+            $chofer->nombre = $request->valor;
+        } elseif($request->tipo == 'nro') {
+            $chofer->nro = $request->valor;
+        }
+        $chofer->save();
+
+    }
+
+    public function eliminarChoferes(Request $request) 
+    {
+        $chofer = Choferes::whereid($request->id)->firstOrFail();
+        $chofer->delete();
+    }
+
+    public function enviarAsignacion(Request $request) 
+    {
+        $agendamiento = DB::table('agendamiento')
+        ->where('id', '=', $request->id)
+        ->first(); 
+
+        $chofer = DB::table('choferes')
+        ->orderBy('nombre', 'ASC')
+        ->get();
+
+        return compact('agendamiento', 'chofer');
+    }
+
+    public function modificarSituacionAgendamiento(Request $request) 
+    {
+        $chofer = Agendamiento::whereid($request->id)->firstOrFail();
+        $chofer->situacion = 'enviado';
+        $chofer->Save();
+    }
+
+    public function buscar_agendamiento(Request $request) 
+    {
+        $agendamiento = DB::table('agendamiento')
+        ->where('id', '=', $request->id)
+        ->first(); 
+
+        return view('back.agendamiento.modal_agendamiento', compact('agendamiento'));
+    }
+
+    public function editar_agendamiento(Request $request) 
+    {
+        //dd($request->toarray());
+        $agendamiento = Agendamiento::whereid($request->id)->firstOrFail();
+        $agendamiento->fecha = $request->fecha; 
+        $agendamiento->nombre = $request->nombre;
+        $agendamiento->telefono = $request->telefono; 
+        $agendamiento->ciudad = $request->ciudad; 
+        $agendamiento->barrio = $request->barrio;
+        $agendamiento->direccion = $request->direccion;
+        $agendamiento->referencia = $request->referencia;
+        $agendamiento->lat = $request->lat;
+        $agendamiento->lng = $request->lng;
+        $agendamiento->volumen = $request->volumen;
+        $agendamiento->descripcion = $request->descripcion;
+        $agendamiento->remitente = $request->remitente;
+        $agendamiento->situacion = $request->situacion;
+        $agendamiento->save();
+    }
+
+    public function eliminar_agendamiento(Request $request) 
+    {
+        $agendamiento = Agendamiento::whereid($request->id)->firstOrFail();
+        $agendamiento->delete();
+    }
+
+    public function agregarAgendamientoModal(Request $request) 
+    {
+        return view('back.agendamiento.modal_agregar_agendamiento');
+    }
+
+    public function agregar_agendamiento_modal(Request $request) 
+    {
+        //dd($request->toarray());
+        $agendamiento = new Agendamiento();
+        $agendamiento->fecha = $request->fecha; 
+        $agendamiento->nombre = $request->nombre;
+        $agendamiento->telefono = $request->telefono; 
+        $agendamiento->ciudad = $request->ciudad; 
+        $agendamiento->barrio = $request->barrio;
+        $agendamiento->direccion = $request->direccion;
+        $agendamiento->referencia = $request->referencia;
+        $agendamiento->lat = $request->lat;
+        $agendamiento->lng = $request->lng;
+        $agendamiento->volumen = $request->volumen;
+        $agendamiento->descripcion = $request->descripcion;
+        $agendamiento->remitente = $request->remitente;
+        $agendamiento->save();
+    }
+
+    public function vistaUsuario(Request $request) 
+    {
+        $user = DB::table('users')
+        ->orderBy('name', 'ASC')
+        ->paginate(10);
+
+        return view('back.usuario.vistaUsuario', compact('user'));
+    }
+
+    public function agregarUsuario(Request $request) 
+    {
+        $usuario = new User();
+        $usuario->name = $request->nombre;
+        $usuario->email = $request->email;
+        $usuario->password = bcrypt($request->password);
+        $usuario->zona = $request->zona;
+        $usuario->perfil = $request->perfil;
+        $usuario->save();
+    }
+
+    public function editarUsuario(Request $request) 
+    {
+        if(($request->password == 'null') || ($request->password == null)) {
+            $usuario = User::whereid($request->id)->firstOrFail();
+            $usuario->name = $request->nombre;
+            $usuario->email = $request->email;
+            $usuario->zona = $request->zona;
+            $usuario->perfil = $request->perfil;
+            $usuario->save();
+        } else {
+            $usuario = User::whereid($request->id)->firstOrFail();
+            $usuario->name = $request->nombre;
+            $usuario->email = $request->email;
+            $usuario->password = bcrypt($request->password);
+            $usuario->zona = $request->zona;
+            $usuario->perfil = $request->perfil;
+            $usuario->save();
+        }
+    }
+
+    public function buscarUsuario(Request $request) 
+    {
+        if(($request->buscador == null) || ($request->buscador == 'null')) {
+            $user = DB::table('users')
+            ->orderBy('name', 'ASC')
+            ->paginate(10);
+        } else {
+            $user = DB::table('users')
+            ->where('name', 'LIKE', '%'.$request->buscador.'%')
+            ->orWhere('email', 'LIKE', '%'.$request->buscador.'%')
+            ->orderBy('name', 'ASC')
+            ->paginate(10);
+        }
+        
+        return view('back.usuario.tablaUsuario', compact('user'));
+    }
+
+    public function eliminarUsuario(Request $request) 
+    {
+        $usuario = User::whereid($request->id)->firstOrFail();
+        $usuario->delete();
+    }
+}

@@ -319,7 +319,7 @@
 <script>
     function enviar() {
         $('#formAgendamiento').trigger('reset');
-        $('#modalNotificacion').modal('hidden');
+        $('#modalNotificacion').modal('hide');
 
         setTimeout(() => {
             $('#fecha').focus();

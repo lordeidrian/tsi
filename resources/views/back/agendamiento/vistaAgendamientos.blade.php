@@ -482,7 +482,7 @@
 
             console.log(enlace);
 
-            var api = 'https://api.whatsapp.com/send?phone=' + newStr + '&text=Empresa:' + nombre + '%0ARemitente:' + remitente + '%0ATelefono:' +
+            var api = 'https://api.whatsapp.com/send?phone=' + newStr + '&text=Empresa:' + nombre + '%0ARemitente:' + remitente + '%0ATelefono: +' +
                 telefono + '%0ACiudad:' + ciudad + '%0ABarrio:' + barrio + '%0ADireccion:' + direccion + '%0ALocalización:%0A' + enlace;
 
             $('#linkEnvioWhatsapp').attr('href', api);

@@ -467,11 +467,22 @@
             //Quita el primer caracter de la cadena.. 
             //const newStr = ws.slice(1);
 
+            var cadena = $('#telefono_asignado').val();
+            var letra = cadena.charAt(0);
+            
+            if((letra == '0') || (letra == 0)) {
+                var str = cadena;
+                var newStr = str.slice(1, -1);
+                newStr = '+595'+newStr;
+            } else {
+                var newStr = cadena;
+            }
+
             var enlace = 'http://maps.google.com/maps?q=' + lat + ',' + lng;
 
             console.log(enlace);
 
-            var api = 'https://api.whatsapp.com/send?phone=+595' + telefono + '&text=Empresa:' + nombre + '%0ARemitente:' + remitente + '%0ATelefono:' +
+            var api = 'https://api.whatsapp.com/send?phone=' + newStr + '&text=Empresa:' + nombre + '%0ARemitente:' + remitente + '%0ATelefono:' +
                 telefono + '%0ACiudad:' + ciudad + '%0ABarrio:' + barrio + '%0ADireccion:' + direccion + '%0ALocalización:%0A' + enlace;
 
             $('#linkEnvioWhatsapp').attr('href', api);
@@ -482,7 +493,7 @@
                 url: "{{ route('back.modificarSituacionAgendamiento') }}",
                 success: function(data) {
 
-                    location.reload();
+                    //location.reload();
 
                 }
             })

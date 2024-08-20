@@ -473,16 +473,16 @@
             if((letra == '0') || (letra == 0)) {
                 var str = cadena;
                 var newStr = str.slice(1, -1);
-                newStr = '+595'+newStr;
+                var tel = '+595'+newStr;
             } else {
-                var newStr = telefono;
+                var tel = telefono;
             }
 
             var enlace = 'http://maps.google.com/maps?q=' + lat + ',' + lng;
 
             console.log(enlace);
 
-            var api = 'https://api.whatsapp.com/send?phone=' + newStr + '&text=Empresa:' + nombre + '%0ARemitente:' + remitente + '%0ATelefono: +' +
+            var api = 'https://api.whatsapp.com/send?phone=' + tel + '&text=Empresa:' + nombre + '%0ARemitente:' + remitente + '%0ATelefono: +' +
                 telefono + '%0ACiudad:' + ciudad + '%0ABarrio:' + barrio + '%0ADireccion:' + direccion + '%0ALocalización:%0A' + enlace;
 
             $('#linkEnvioWhatsapp').attr('href', api);

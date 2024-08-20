@@ -472,8 +472,9 @@
             
             if((letra == '0') || (letra == 0)) {
                 var str = cadena;
-                var newStr = str.slice(1, -1);
+                var newStr = str.slice(1);
                 var tel = '+595'+newStr;
+                console.log(tel);
             } else {
                 var tel = telefono;
             }
@@ -493,7 +494,7 @@
                 url: "{{ route('back.modificarSituacionAgendamiento') }}",
                 success: function(data) {
 
-                    location.reload();
+                    //location.reload();
 
                 }
             })

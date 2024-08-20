@@ -475,7 +475,7 @@
                 var newStr = str.slice(1, -1);
                 newStr = '+595'+newStr;
             } else {
-                var newStr = cadena;
+                var newStr = telefono;
             }
 
             var enlace = 'http://maps.google.com/maps?q=' + lat + ',' + lng;

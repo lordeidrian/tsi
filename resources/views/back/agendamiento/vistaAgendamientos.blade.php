@@ -493,7 +493,7 @@
                 url: "{{ route('back.modificarSituacionAgendamiento') }}",
                 success: function(data) {
 
-                    //location.reload();
+                    location.reload();
 
                 }
             })

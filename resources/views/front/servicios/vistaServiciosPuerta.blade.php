@@ -50,7 +50,12 @@
                         <h4>ENTREGAS EN PUERTA</h4>
                     </div>
                     <div class="col-12 mb-4">
-                        <p>La empresa realiza entregas de encomiendas y cargas directamente en la puerta de los destinatarios. Esto brinda flexibilidad y comodidad a los clientes que no pueden recoger sus envíos en una agencia.</p>
+                        <p>
+                            La modernidad exige soluciones que se adapten a un estilo de vida dinámico. Por eso, ofrecemos un servicio de entrega en puerta que lleva la conveniencia directamente al hogar o 
+                            lugar de trabajo del destinatario. Nuestros conductores expertos se encargan de entregar las encomiendas y cargas de manera segura y eficiente, garantizando la satisfacción del cliente en cada entrega.<br>
+                            En Transportadora San Ignacio., nos enorgullece ofrecer una amplia gama de servicios diseñados para satisfacer las necesidades de envío y recepción de nuestros clientes. Con un enfoque en la calidad, 
+                            la confiabilidad y la atención al cliente, nos esforzamos por superar las expectativas en cada paso del camino.
+                        </p>
                     </div>
                     <div class="col-12 mb-4">
                         <a class="btn btn-success" href="https://wa.me/+595982496006?text=Hola,%20desde%20la%20página%20de%20RECEPCIÓN%20Y%20ENVÍO%20de%20ENCOMIENDAS" target="_blank"><i class="fa-brands fa-whatsapp"></i> Contactar con un asesor</a>

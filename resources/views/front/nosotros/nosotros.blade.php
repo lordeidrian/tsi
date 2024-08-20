@@ -216,7 +216,7 @@
                 
                 <div class="col-lg-3">
                     <div class="col-12 mb-lg-0 mb-4">
-                        <img src="{{ asset('img/bg/bg14.jpg') }}" class="w-100" alt="">
+                        <img src="{{ asset('img/bg/modernizacion.png') }}" class="w-100" alt="">
                     </div>
                 </div>
 
@@ -229,9 +229,7 @@
                             </div>
                             <p class="m-0">
                                 En la actualidad, estamos intensificado nuestros esfuerzos en la mejora continua, la modernización y 
-                                la innovación. Estamos comprometidos con proporcionar a nuestros clientes la mejor experiencia posible, 
-                                y una de las iniciativas clave que estamos implementando es la incorporación de sistemas de seguimiento 
-                                de envíos en tiempo real.
+                                la innovación. Estamos comprometidos con proporcionar a nuestros clientes la mejor experiencia posible.
                             </p>
                         </div>
                         

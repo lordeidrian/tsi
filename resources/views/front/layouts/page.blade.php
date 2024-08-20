@@ -68,7 +68,7 @@
                 font-weight: bold !important;
             }
             .navbar ul li {
-                padding: 10px 10px;
+                padding: 10px 15px;
             }
             .navbar ul li a{
                 color: #fff;
@@ -186,7 +186,7 @@
                                         <a href="https://www.instagram.com/tsi.transportadora/" target="_blank" class="nav-link"><i class="fa-brands fa-instagram"></i></a>
                                     </li> --}}
                                     <li class="nav-item">
-                                        <a href="" class="btn btn_principal" style="padding: 6px 10px">AGENDAMIENTO</a>
+                                        <a href="{{ url('agendamiento') }}" class="btn btn_principal" style="padding: 6px 10px">AGENDAMIENTO</a>
                                     </li>
                                 </ul>
                                 {{-- <form class="d-flex" role="search">
@@ -228,7 +228,10 @@
                                 </div>
                                 <div class="col-12 mb-3">
                                     <p>
-                                        Desde hace más de 14 años, TSI es un socio fiable en el ámbito de la logística y el transporte.
+                                        transportando el Progreso del Pais.
+                                    </p>
+                                    <p>
+                                        Desde hace más de 17 años, TSI es un socio fiable en el ámbito de la logística y el transporte.
                                     </p>
                                 </div>
                                 <div class="col-12">
@@ -246,11 +249,11 @@
                                     <table class="w-100" style="color: #808080;">
                                         <tr>
                                             <td class="p-0 pt-2 pb-2" style="width: 25px;"><i class="fa-solid fa-phone"></i></td>
-                                            <td class="p-0 pt-2 pb-2">(021) 557 701/2</td>
+                                            <td class="p-0 pt-2 pb-2">(021) 557 030</td>
                                         </tr>
                                         <tr>
                                             <td class="p-0 pt-2 pb-2" style="width: 25px;"><i class="fa-solid fa-mobile-screen-button"></i></td>
-                                            <td class="p-0 pt-2 pb-2"><a href="https://wa.me/+595982496006?text=Hola" target="_blank">+595 982 496 006</a></td>
+                                            <td class="p-0 pt-2 pb-2"><a href="https://wa.me/+595976933610?text=Hola" target="_blank">+595 976 933 610</a></td>
                                         </tr>
                                         <tr>
                                             <td class="p-0 pt-2 pb-2" style="width: 25px;"><i class="fa-regular fa-envelope"></i></td>
@@ -270,22 +273,22 @@
                                     </p>
                                 </div>
                                 <div class="col-12">
-                                    <p>
-                                        Trabajamos los 7 días de la semana, todos los días, incluidos los feriados importantes. Contáctanos para cualquier información.
-                                    </p>
+                                    <!--<p>-->
+                                    <!--    Trabajamos los 7 días de la semana, todos los días, incluidos los feriados importantes. Contáctanos para cualquier información.-->
+                                    <!--</p>-->
                                     <table class="w-100" style="color: #808080;">
                                         <tr>
                                             <td class="p-0 pt-1 pb-1">Lunes Viernes:</td>
-                                            <td class="p-0 pt-1 pb-1">7:00 - 17:00</td>
+                                            <td class="p-0 pt-1 pb-1">7:00 - 19:00</td>
                                         </tr>
                                         <tr>
                                             <td class="p-0 pt-1 pb-1">Sábado:</td>
-                                            <td class="p-0 pt-1 pb-1">7:00 - 12:00</td>
+                                            <td class="p-0 pt-1 pb-1">7:00 - 15:00</td>
                                         </tr>
-                                        <tr>
-                                            <td class="p-0 pt-1 pb-1">Domingos y festivos:</td>
-                                            <td class="p-0 pt-1 pb-1">7:00 - 12:00</td>
-                                        </tr>
+                                        <!--<tr>-->
+                                        <!--    <td class="p-0 pt-1 pb-1">Domingos y festivos:</td>-->
+                                        <!--    <td class="p-0 pt-1 pb-1">7:00 - 12:00</td>-->
+                                        <!--</tr>-->
                                     </table>
                                 </div>
                             </div>
@@ -410,7 +413,7 @@
         </button>
 
         <div class="ws">
-            <a href="https://wa.me/+595982496006?text=Hola" target="_blank">
+            <a href="https://wa.me/+595976933610?text=Hola" target="_blank">
                 <div class="col-12 bg-success text-white p-lg-4 pt-lg-3 pb-lg-3 p-4 pt-5 pb-5">
                     <i class="fa-brands fa-whatsapp"></i> Iniciar conversación desde Whatsapp 
                 </div>

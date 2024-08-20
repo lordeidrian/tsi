@@ -50,7 +50,9 @@
                         <h4>RECEPCIÓN Y ENVIO DE ENCOMIENDAS</h4>
                     </div>
                     <div class="col-12 mb-4">
-                        <p>Encomiendas y cargas de clientes particulares y de Empresas en sus agencias y sucursales ubicadas en todo el país. Esto incluye la recepción de paquetes, documentos y mercaderías.</p>
+                        <p>
+                            En un mundo donde la logística y el transporte son cruciales, Transportadora San Ignacio se destaca por su eficiencia en el manejo de encomiendas y cargas. Nuestras agencias y sucursales distribuidas estratégicamente en todo el país actúan como puntos de recepción clave para una amplia gama de envíos, desde pequeños paquetes hasta mercancías de mayor tamaño. Nuestro compromiso es garantizar la seguridad y la entrega oportuna de cada artículo que pasa por nuestras manos.
+                        </p>
                     </div>
                     <div class="col-12 mb-4">
                         <a class="btn btn-success" href="https://wa.me/+595982496006?text=Hola,%20desde%20la%20página%20de%20RECEPCIÓN%20Y%20ENVÍO%20de%20ENCOMIENDAS" target="_blank"><i class="fa-brands fa-whatsapp"></i> Contactar con un asesor</a>

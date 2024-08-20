@@ -50,7 +50,11 @@
                         <h4>ENTREGAS EN AGENCIAS</h4>
                     </div>
                     <div class="col-12 mb-4">
-                        <p>Los clientes pueden optar por retirar sus encomiendas en las agencias y sucursales de Compañía San Ignacio S.A. Estas ubicaciones ofrecen horarios de atención convenientes.</p>
+                        <p>
+                            Para aquellos que prefieren el contacto directo, nuestras agencias y sucursales son puntos de referencia accesibles en todo el país. Nuestros horarios de atención se adaptan 
+                            a las necesidades de nuestros clientes, con la flexibilidad para recoger sus encomiendas en momentos convenientes. Además, nuestro personal capacitado está siempre dispuesto 
+                            a brindar asistencia y orientación para garantizar una experiencia sin contratiempos.
+                        </p>
                     </div>
                     <div class="col-12 mb-4">
                         <a class="btn btn-success" href="https://wa.me/+595982496006?text=Hola,%20desde%20la%20página%20de%20RECEPCIÓN%20Y%20ENVÍO%20de%20ENCOMIENDAS" target="_blank"><i class="fa-brands fa-whatsapp"></i> Contactar con un asesor</a>

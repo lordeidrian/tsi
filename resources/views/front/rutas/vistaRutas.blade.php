@@ -44,7 +44,7 @@
         <div class="col-12 p-3 bg-light border" style="border-radius: 15px;">
 
             <div class="row g-3">
-                <div class="col-md">
+                <div class="col-md" style="display: none;">
                     <div class="form-floating">
                         <select class="form-select" id="forma">
                             <option selected disabled>Seleccione ..</option>
@@ -55,50 +55,74 @@
                         <label for="forma">TIPO DE ENTREGA</label>
                     </div>
                 </div>
-                <div class="col-md">
+                <div class="col-md" style="display: none;">
                     <div class="form-floating">
                         <select class="form-select" id="ciudad">
                             <option selected disabled>Seleccione ..</option>
-                            <option value="PILAR">PILAR</option>
-                            <option value="YPACARAI">YPACARAÍ</option>
-                            <option value="ASUNCION">CASA MATRIZ ASUNCIÓN</option>
-                            <option value="RUTA SANTA ROSA DEL AGUARAY">RUTA SANTA ROSA DEL AGUARAY</option>
-                            <option value="RUTA PY 03">RUTA PY 03</option>
-                            <option value="SANTA ROSA DEL AGUARAY">AGENCIA SANTA ROSA DEL AGUARAY</option>
-                            <option value="SAN ESTANISLAO - SANTANÍ">SAN ESTANISLAO - SANTANÍ</option>
-                            <option value="CARAGUATAY">CARAGUATAY</option>
-                            <option value="EUSEBIO AYALA">EUSEBIO AYALA</option>
-                            <option value="ITAGUA">ITAGUA</option>
-                            <option value="RUTA PY 02">RUTA PY 02</option>
-                            <option value="RUTA VILLARRICA-SAN JUAN NEPOMUCENO">RUTA VILLARRICA-SAN JUAN NEPOMUCENO</option>
-                            <option value="VILLARRICA">VILLARRICA</option>
-                            <option value="TEBICUARY">TEBICUARY</option>
-                            <option value="CAACUPÉ">CAACUPÉ</option>
-                            <option value="SANTA ROSA MISIONES">SANTA ROSA MISIONES</option>
-                            <option value="SAN IGNACIO MISIONES">SAN IGNACIO MISIONES</option>
-                            <option value="SAN JUAN BAUTISTA">SAN JUAN BAUTISTA</option>
-                            <option value="SAN JUAN NEPOMUCENO">SAN JUAN NEPOMUCENO</option>
-                            <option value="CARAPEGUÁ">CARAPEGUÁ</option>
-                            <option value="QUIINDY">QUIINDY</option>
-                            <option value="EX RUTA 10">EX RUTA 10</option>
-                            <option value="SÚPER CARRETERA">SÚPER CARRETERA</option>
-                            <option value="CIUDAD DEL ESTE">CIUDAD DEL ESTE</option>
-                            <option value="CAAZAPÁ">CAAZAPÁ</option>
-                            <option value="MARÍA AUXILIADORA">MARÍA AUXILIADORA</option>
-                            <option value="CORONEL OVIEDO">CORONEL OVIEDO</option>
-                            <option value="CAAGUAZÚ">CAAGUAZÚ</option>
-                            <option value="DR. JUAN EULOGIO ESTIGARRIBIA EX CAMPO 9">DR. JUAN EULOGIO ESTIGARRIBIA EX CAMPO 9</option>
-                            <option value="PARAGUARÍ">PARAGUARÍ</option>
-                            <option value="SAPUCAI">SAPUCAI</option>
-                            <option value="PARAGUARÍ">PARAGUARÍ</option>
-                            <option value="SAN ROQUE GONZÁLEZ">SAN ROQUE GONZÁLEZ</option>
-                            <option value="ASUNCIÓN-RUTA 1">ASUNCIÓN-RUTA 1</option>
-                            <option value="ENCARNACIÓN">ENCARNACIÓN</option>
+                            <option value="aregua">Areguá</option>
+                            <option value="asuncion">Asunción</option>
+                            <option value="ayolas">Ayolas</option>
+                            <option value="caacupe">Caacupé</option>
+                            <option value="caaguazu">Caaguazú</option>
+                            <option value="caapucu">Caapucú</option>
+                            <option value="caazapa">Caazapá</option>
+                            <option value="caraguatay">Caraguatay</option>
+                            <option value="carapegua">Carapeguá</option>
+                            <option value="cde">CDE</option>
+                            <option value="colonia yguazu">Colonia Yguazú</option>
+                            <option value="concepcion">Concepción</option>
+                            <option value="coronel bogado">Coronel Bogado</option>
+                            <option value="coronel oviedo">Coronel Oviedo</option>
+                            <option value="dr j e estigarribia ex campo 9">Dr. J.E. Estigarribia Ex Campo 9</option>
+                            <option value="encarnacion">Encarnación</option>
+                            <option value="eusebio ayala">Eusebio Ayala</option>
+                            <option value="guarambare">Guarambaré</option>
+                            <option value="hernandarias">Hernandarias</option>
+                            <option value="hohenau">Hohenau</option>
+                            <option value="ita">Itá</option>
+                            <option value="itacurubi de la cordillera">Itacurubí De La Cordillera</option>
+                            <option value="itagua">Itaugua</option>
+                            <option value="katuate">Katuete</option>
+                            <option value="liberacion">Liberación</option>
+                            <option value="mallorquin">Mallorquín</option>
+                            <option value="tomas romero pereira">Tomas Romero Pereira</option>
+                            <option value="minga guazu">Minga Guazú</option>
+                            <option value="natalio">Natalio</option>
+                            <option value="nueva esperanza">Nueva Esperanza</option>
+                            <option value="nueva italia">Nueva Italia</option>
+                            <option value="oleary">O’leary</option>
+                            <option value="paraguari">Paraguarí</option>
+                            <option value="pilar">Pilar</option>
+                            <option value="piribebuy">Piribebuy</option>
+                            <option value="presudente franco">Presidente Franco</option>
+                            <option value="quiindy">Quiindy</option>
+                            <option value="roque gonzalez">Roque González</option>
+                            <option value="saltos del guaira">Saltos Del Guaira</option>
+                            <option value="san alberto">San Alberto</option>
+                            <option value="san cosme y damian">San Cosme Y Damián</option>
+                            <option value="san estanislao">San Estanislao</option>
+                            <option value="san ignacio misiones">San Ignacio Misiones</option>
+                            <option value="san jose de los arroyos">San José De Los Arroyos</option>
+                            <option value="san juan bautista">San Juan Bautista</option>
+                            <option value="san juan nepomuceno">San Juan Nepomuceno</option>
+                            <option value="san miguel misiones">San Miguel Misiones</option>
+                            <option value="san pedro del parana">San Pedro Del Paraná</option>
+                            <option value="santa rita">Santa Rita</option>
+                            <option value="santa rosa del aguaray">Santa Rosa Del Aguaray</option>
+                            <option value="santa rosa misiones">Santa Rosa Misiones</option>
+                            <option value="sapucai">Sapucai</option>
+                            <option value="tebicuary">Tebicuary</option>
+                            <option value="villa florida">Villa Florida</option>
+                            <option value="villarrica">Villarrica</option>
+                            <option value="villeta">Villeta</option>
+                            <option value="yaguaron">Yaguarón</option>
+                            <option value="ypacarai">Ypacaraí</option>
+                            <option value="yutu">Yuty</option>
                         </select>
                         <label for="ciudad">CIUDAD</label>
                     </div>
                 </div>
-                <div class="col-md">
+                <div class="col-md-12">
                     <div class="form-floating">
                         <input type="text" id="lugar" class="form-control">
                         <label for="lugar">LUGAR</label>

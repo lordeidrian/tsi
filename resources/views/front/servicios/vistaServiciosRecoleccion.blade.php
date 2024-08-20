@@ -50,7 +50,11 @@
                         <h4>RECOLECCIÓN DE ENCOMIENTAS</h4>
                     </div>
                     <div class="col-12 mb-4">
-                        <p>La empresa ofrece un servicio de recolección de encomiendas directamente desde las instalaciones de empresas y o domicilio, brindando comodidad a sus clientes corporativos y particulares.</p>
+                        <p>
+                            Entendemos que la comodidad es fundamental para nuestros clientes, tanto individuales como corporativos. Es por eso que ofrecemos un servicio de recolección de encomiendas que va más allá 
+                            de la tradicional visita a una agencia. Nuestro equipo está preparado para recoger los paquetes directamente desde las instalaciones de empresas o incluso desde el domicilio del remitente. 
+                            Esta atención personalizada ahorra tiempo y esfuerzo a nuestros clientes, permitiéndoles concentrarse en lo que realmente importa.
+                        </p>
                     </div>
                     <div class="col-12 mb-4">
                         <a class="btn btn-success" href="https://wa.me/+595982496006?text=Hola,%20desde%20la%20página%20de%20RECEPCIÓN%20Y%20ENVÍO%20de%20ENCOMIENDAS" target="_blank"><i class="fa-brands fa-whatsapp"></i> Contactar con un asesor</a>

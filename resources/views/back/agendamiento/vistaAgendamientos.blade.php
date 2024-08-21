@@ -17,10 +17,16 @@
 
                             <div class="col-12 mb-3">
                                 <div class="row">
-                                    <div class="col-lg-6 pt-4">
+                                    <div class="col-lg-4 pt-4">
                                         <h4>AGENDAMIENTOS</h4>
                                     </div>
-                                    <div class="col-lg-4">
+                                    <div class="col-lg-3">
+                                        <div class="form-floating">
+                                            <input type="text" class="form-control" id="buscador" onkeyup="buscar()" placeholder="BUSCAR">
+                                            <label for="buscador">ZONA</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3">
                                         <div class="form-floating">
                                             <input type="text" class="form-control" id="buscador" onkeyup="buscar()" placeholder="BUSCAR">
                                             <label for="buscador">BUSCAR</label>
@@ -483,7 +489,7 @@
 
             console.log(enlace);
 
-            var api = 'https://api.whatsapp.com/send?phone=' + tel + '&text=Empresa:' + nombre + '%0ARemitente:' + remitente + '%0ATelefono: +' +
+            var api = 'https://api.whatsapp.com/send?phone=' + ws + '&text=Empresa:' + nombre + '%0ARemitente:' + remitente + '%0ATelefono: +' +
                 telefono + '%0ACiudad:' + ciudad + '%0ABarrio:' + barrio + '%0ADireccion:' + direccion + '%0ALocalización:%0A' + enlace;
 
             $('#linkEnvioWhatsapp').attr('href', api);

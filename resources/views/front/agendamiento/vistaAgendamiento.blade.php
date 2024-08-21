@@ -158,8 +158,8 @@
     <div class="container">
         <div class="col-12">
             <div class="col-12">
-                <h4 class="text-white">AGENDAMIENTOS DE CLIENTES</h4>
-                <p class="m-0"><span><a href="{{ url('/') }}">INICIO</a></span> | <span class="text-white">AGENDAMIENTOS DE CLIENTES</span></p>
+                <h4 class="text-white">AGENDAMIENTOS PARA RETIRO DE ENCOMIENDAS</h4>
+                <p class="m-0"><span><a href="{{ url('/') }}">INICIO</a></span> | <span class="text-white">AGENDAMIENTOS PARA RETIRO DE ENCOMIENDAS</span></p>
             </div>
         </div>
     </div>
@@ -172,6 +172,7 @@
                 <div class="row">
                     <div class="col-12">
                         <div class="col-12">
+                            <h5>El servicio solo está disponible solo en Asunción y alrededores.</h5>
                             <p>Déjanos tus datos y nos comunicaremos contigo en la brevedad posible.</p>
                         </div>
                     </div>
@@ -262,13 +263,13 @@
                     <div class="col-lg-6">
                         <div class="form-floating mt-3">
                             <input type="text" class="form-control" name="remitente" id="remitente" required>
-                            <label for="fecha">REMITENTE</label>
+                            <label for="fecha">REMITENTE (NOMBRE DEL SOLICITANTE)</label>
                         </div>
                     </div>
 
                     <div class="col-lg-6">
                         <div class="form-floating mt-3">
-                            <input type="text" class="form-control" name="volumen" id="volumen" required>
+                            <input type="number" class="form-control" name="volumen" id="volumen" required>
                             <label for="fecha">VOLUMEN</label>
                         </div>
                     </div>

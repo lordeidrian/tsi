@@ -34,7 +34,7 @@
                 <div class="col-12">
                     <div class="col 12">
                         <div class="row">
-                                <div class="col-lg-12 mb-3 mt-3">
+                                <div class="col-lg-12 mb-3 mt-3 p-3 pt-0 pb-0">
                                     <h4>REPORTES</h4>
                                 </div>
 

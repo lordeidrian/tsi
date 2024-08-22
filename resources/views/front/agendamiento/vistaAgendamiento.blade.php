@@ -173,31 +173,32 @@
                     <div class="col-12">
                         <div class="col-12">
                             <h5>El servicio solo está disponible solo en Asunción y alrededores.</h5>
-                            <p>Déjanos tus datos y nos comunicaremos contigo en la brevedad posible.</p>
+                            <p class="mb-0">Déjanos tus datos y nos comunicaremos contigo en la brevedad posible.</p>
+                            <p><span class="text-danger">*</span> Campos obligatorios</p>
                         </div>
                     </div>
     
                     <div class="col-lg-12">
                         <div class="form-floating mb-3">
-                            <input type="date" class="form-control" required name="fecha" id="fecha">
-                            <label for="fecha">FECHA</label>
+                            <input type="date" class="form-control" value="{{ date('Y-m-d') }}" required name="fecha" id="fecha">
+                            <label for="fecha">FECHA <span class="text-danger">*</span></label>
                         </div>
                     </div>
     
                     <div class="col-lg-12">
                         <div class="form-floating mb-3">
                             <input type="text" class="form-control" name="nombre" id="nombre" required>
-                            <label for="fecha">NOMBRE Y APELLIDO O EMPRESA</label>
+                            <label for="fecha">NOMBRE Y APELLIDO O EMPRESA <span class="text-danger">*</span></label>
                         </div>
                     </div>
 
                     <div class="col-lg-12">
                         <div class="form-floating mb-3">
                             <input type="text" class="form-control" name="telefono" id="telefono" required>
-                            <label for="fecha">TELÉFONO</label>
+                            <label for="fecha">TELÉFONO <span class="text-danger">*</span></label>
                         </div>
                     </div>
-    
+
                     <div class="col-lg-6">
                         <div class="form-floating mb-3">
                             {{-- <select name="ciudad" id="ciudad" class="form-control" required>
@@ -213,26 +214,26 @@
                                 <option value="nemby">Ñemby</option>
                             </select> --}}
                             <input type="text" class="form-control" name="ciudad" id="ciudad" required>
-                            <label for="fecha">CIUDAD</label>
+                            <label for="fecha">CIUDAD <span class="text-danger">*</span></label>
                         </div>
                     </div>
 
                     <div class="col-lg-6">
                         <div class="form-floating mb-3">
                             <input type="text" class="form-control" name="barrio" id="barrio" required>
-                            <label for="fecha">BARRIO</label>
+                            <label for="fecha">BARRIO <span class="text-danger">*</span></label>
                         </div>
                     </div>
     
                     <div class="col-lg-11 col-9">
                         <div class="form-floating">
                             <input type="text" class="form-control" name="direccion" id="direccion" required>
-                            <label for="fecha">DIRECCIÓN</label>
+                            <label for="fecha">DIRECCIÓN <span class="text-danger">*</span></label>
                         </div>
                     </div>
     
                     <div class="col-lg-1 col-3">
-                        <button type="button" class="btn btn_principal h-100 w-100" id="btn_direccion"><i class="fa-solid fa-magnifying-glass"></i></button>
+                        <button type="button" class="btn btn_principal w-100" style="height: 55px;" id="btn_direccion"><i class="fa-solid fa-magnifying-glass"></i></button>
                     </div>
     
                     <div class="col-lg-6">
@@ -242,7 +243,7 @@
                         </div>
                     </div>
                     <div class="col-lg-6">
-                        <div class="form-floating mb-3 mt-3">
+                        <div class="form-floating mb-3 mt-lg-3 mt-0">
                             <input type="text" readonly class="form-control" name="lng" id="lng" required>
                             <label for="fecha">LONGITUD</label>
                         </div>
@@ -256,28 +257,28 @@
                     <div class="col-lg-12">
                         <div class="form-floating mt-3">
                             <input type="text" class="form-control" name="referencia" id="referencia" required>
-                            <label for="fecha">REFERENCIA</label>
+                            <label for="fecha">REFERENCIA <span class="text-danger">*</span></label>
                         </div>
                     </div>
 
                     <div class="col-lg-6">
                         <div class="form-floating mt-3">
                             <input type="text" class="form-control" name="remitente" id="remitente" required>
-                            <label for="fecha">REMITENTE (NOMBRE DEL SOLICITANTE)</label>
+                            <label for="fecha">REMITENTE (NOMBRE DEL SOLICITANTE) <span class="text-danger">*</span></label>
                         </div>
                     </div>
 
                     <div class="col-lg-6">
                         <div class="form-floating mt-3">
                             <input type="number" class="form-control" name="volumen" id="volumen" required>
-                            <label for="fecha">VOLUMEN</label>
+                            <label for="fecha">VOLUMEN <span class="text-danger">*</span></label>
                         </div>
                     </div>
 
                     <div class="col-lg-12">
                         <div class="form-floating mt-3">
-                            <textarea name="descripcion" id="descripcion" cols="30" rows="10" class="form-control" style="height: 200px;"></textarea>
-                            <label for="fecha">DETALLE DE ENVIO</label>
+                            <textarea name="descripcion" id="descripcion" required cols="30" rows="10" class="form-control" style="height: 200px;"></textarea>
+                            <label for="fecha">DETALLE DE ENVIO <span class="text-danger">*</span></label>
                         </div>
                     </div>
 

@@ -21,14 +21,18 @@
                     </x-nav-link>
 
                     @if(auth()->user()->perfil == 'SUPERADMIN')
-                    <x-nav-link href="{{ route('back.agencias') }}" :active="request()->routeIs('back.agencias')">
-                        {{ __('AGENCIAS') }}
-                    </x-nav-link>
+                        <x-nav-link href="{{ route('back.agencias') }}" :active="request()->routeIs('back.agencias')">
+                            {{ __('AGENCIAS') }}
+                        </x-nav-link>
 
-                    <x-nav-link href="{{ route('back.usuario') }}" :active="request()->routeIs('back.usuario')">
-                        {{ __('USUARIO') }}
-                    </x-nav-link>
+                        <x-nav-link href="{{ route('back.usuario') }}" :active="request()->routeIs('back.usuario')">
+                            {{ __('USUARIO') }}
+                        </x-nav-link>
                     @endif
+
+                    <x-nav-link href="{{ route('back.reportes') }}" :active="request()->routeIs('back.reportes')">
+                        {{ __('REPORTES') }}
+                    </x-nav-link>
 
                     {{-- <a href="{{ route('back.agencias') }}" :active="request()->routeIs('agencias')" style="display: flex; align-items: center;">Agencias</a> --}}
                 </div>

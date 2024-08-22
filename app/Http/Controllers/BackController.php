@@ -10,6 +10,7 @@ use App\Models\Agencias;
 use App\Models\User;
 use App\Models\Choferes;
 use App\Models\Agendamiento;
+use App\Models\Cobertura;
 
 class BackController extends Controller
 {
@@ -100,13 +101,16 @@ class BackController extends Controller
     {
         $agendamiento = DB::table('agendamiento')
         ->orderBy('fecha', 'ASC')
-        ->paginate(2);
+        ->orderBy('ciudad', 'ASC')
+        ->paginate(10);
 
         $chofer = DB::table('choferes')
         ->orderBy('nombre', 'ASC')
         ->get();
 
-        return view('back.agendamiento.vistaAgendamientos', compact('agendamiento', 'chofer'));
+        $select = '';
+
+        return view('back.agendamiento.vistaAgendamientos', compact('agendamiento', 'chofer', 'select'));
     }
 
     public function buscarAgendamientos(Request $request) 
@@ -115,11 +119,13 @@ class BackController extends Controller
             if(auth()->user()->perfil == 'SUPERADMIN') {
                 $agendamiento = DB::table('agendamiento')
                 ->orderBy('fecha', 'ASC')
+                ->orderBy('ciudad', 'ASC')
                 ->paginate(10);
             }else {
                 $agendamiento = DB::table('agendamiento')
                 ->where('ciudad', 'LIKE', '%'.auth()->user()->zona.'%')
                 ->orderBy('fecha', 'ASC')
+                ->orderBy('ciudad', 'ASC')
                 ->paginate(10);
             }
             
@@ -129,6 +135,7 @@ class BackController extends Controller
                 ->where('nombre', 'LIKE', '%'.$request->nombre.'%')
                 ->orWhere('telefono', 'LIKE', '%'.$request->nombre.'%')
                 ->orderBy('fecha', 'ASC')
+                ->orderBy('ciudad', 'ASC')
                 ->paginate(10);
             } else {
                 $agendamiento = DB::table('agendamiento')
@@ -136,13 +143,134 @@ class BackController extends Controller
                 ->where('nombre', 'LIKE', '%'.$request->nombre.'%')
                 ->orWhere('telefono', 'LIKE', '%'.$request->nombre.'%')
                 ->orderBy('fecha', 'ASC')
+                ->orderBy('ciudad', 'ASC')
                 ->paginate(10);
             }
             
         }
         
-
         return view('back.agendamiento.tablaAgendamiento', compact('agendamiento'));
+    }
+
+    public function buscarPorZona(Request $request) 
+    {
+        $zona = $request->select;
+        $cobertura = DB::table('cobertura')
+        ->where('titulo', '=', $request->select)
+        ->get();
+
+        if(($request->buscador == null) || ($request->buscador == 'null')) {
+            if($request->select == 'ver todo') {
+                
+                $agendamiento = DB::table('agendamiento')
+                // ->whereBetween('agendamiento.fecha', [$request->desde, $request->hasta])
+                ->where('agendamiento.fecha', '=', $request->desde)
+                ->where('situacion', '=', 'pendiente')
+                ->orderBy('fecha', 'ASC')
+                ->orderBy('ciudad', 'ASC')
+                ->paginate(10);
+
+                $print = DB::table('agendamiento')
+                // ->whereBetween('agendamiento.fecha', [$request->desde, $request->hasta])
+                ->where('agendamiento.fecha', '=', $request->desde)
+                ->where('situacion', '=', 'pendiente')
+                ->orderBy('fecha', 'ASC')
+                ->orderBy('ciudad', 'ASC')
+                ->get();
+
+            } else {
+
+                $query = DB::table('agendamiento');
+                foreach($cobertura as $co) {
+                    $query->orWhere('ciudad', '=', $co->ciudad);
+                    $query->where('situacion', '=', 'pendiente');
+                    
+                    if(($request->desde == null)) {
+
+                    } else {
+                        //$query->whereBetween('agendamiento.fecha', [$request->desde, $request->hasta]);
+                        $query->where('fecha', '=', $request->desde);
+                    }
+                }
+                $query->orderBy('fecha', 'ASC');
+                $query->orderBy('ciudad', 'ASC');
+                $agendamiento = $query->paginate(10);
+
+                $query2 = DB::table('agendamiento');
+                foreach($cobertura as $co) {
+                    $query2->orWhere('ciudad', '=', $co->ciudad);
+                    $query2->where('situacion', '=', 'pendiente');
+                    
+                    if(($request->desde == null)) {
+
+                    } else {
+                        //$query2->whereBetween('agendamiento.fecha', [$request->desde, $request->hasta]);
+                        $query2->where('fecha', '=', $request->desde);
+                    }
+                }
+                $query2->orderBy('fecha', 'ASC');
+                $query2->orderBy('ciudad', 'ASC');
+                $print = $query2->get();
+
+            }
+        } else {
+            if($request->select == 'ver todo') {
+                $agendamiento = DB::table('agendamiento')
+                ->where('nombre', 'LIKE', '%'.$request->buscador.'%')
+                ->where('situacion', '=', 'pendiente')
+                //->whereBetween('fecha', [$request->desde, $request->hasta])
+                ->where('agendamiento.fecha', '=', $request->desde)
+                ->orderBy('fecha', 'ASC')
+                ->orderBy('ciudad', 'ASC')
+                ->paginate(10);
+
+                $print = DB::table('agendamiento')
+                ->where('nombre', 'LIKE', '%'.$request->buscador.'%')
+                ->where('situacion', '=', 'pendiente')
+                //->whereBetween('fecha', [$request->desde, $request->hasta])
+                ->where('agendamiento.fecha', '=', $request->desde)
+                ->orderBy('fecha', 'ASC')
+                ->orderBy('ciudad', 'ASC')
+                ->get();
+            } else {
+                $query = DB::table('agendamiento');
+                foreach($cobertura as $co) {
+                    $query->orWhere('ciudad', 'LIKE', '%'.$co->ciudad.'%');
+                    $query->where('nombre', 'LIKE', '%'.$request->buscador.'%');
+                    $query->where('situacion', '=', 'pendiente');
+                    
+                    if(($request->desde == null)) {
+
+                    } else {
+                        //$query->whereBetween('agendamiento.fecha', [$request->desde, $request->hasta]);
+                        $query->where('fecha', '=', $request->desde);
+                    }
+                }
+                $query->orderBy('fecha', 'ASC');
+                $query->orderBy('ciudad', 'ASC');
+                $agendamiento = $query->paginate(10);
+
+                $query2 = DB::table('agendamiento');
+                foreach($cobertura as $co) {
+                    $query2->orWhere('ciudad', 'LIKE', '%'.$co->ciudad.'%');
+                    $query2->where('nombre', 'LIKE', '%'.$request->buscador.'%');
+                    $query2->where('situacion', '=', 'pendiente');
+                    
+                    if(($request->desde == null)) {
+
+                    } else {
+                        //$query2->whereBetween('agendamiento.fecha', [$request->desde, $request->hasta]);
+                        $query2->where('fecha', '=', $request->desde);
+                    }
+                }
+                $query2->orderBy('fecha', 'ASC');
+                $query2->orderBy('ciudad', 'ASC');
+                $print = $query2->get();
+
+            }
+        }
+
+        return view('back.agendamiento.tablaAgendamiento', compact('agendamiento', 'print', 'zona'));
     }
 
     public function agrgarChofer(Request $request) 
@@ -254,6 +382,19 @@ class BackController extends Controller
         $agendamiento->save();
     }
 
+    public function asignarPersonal(Request $request) 
+    {
+        $respuesta = json_decode($request->array);
+        //dd($respuesta);
+        foreach($respuesta as $r) {
+            $agendamiento = Agendamiento::whereid($r->id)->firstOrFail();
+            $agendamiento->personal_asignado = $request->personal;
+            $agendamiento->situacion = 'enviado';
+            $agendamiento->save();
+
+        }
+    }
+
     public function vistaUsuario(Request $request) 
     {
         $user = DB::table('users')
@@ -315,5 +456,244 @@ class BackController extends Controller
     {
         $usuario = User::whereid($request->id)->firstOrFail();
         $usuario->delete();
+    }
+
+    public function vistaReportes(Request $request) 
+    {
+        if(auth()->user()->perfil == 'SUPERADMIN') {
+            $zona = 'TODA LA ZONA';
+
+            $agendamiento = DB::table('agendamiento')
+            ->where('situacion', '=', 'enviado')
+            ->orderBy('fecha', 'ASC')
+            ->orderBy('ciudad', 'ASC')
+            ->paginate(2);
+
+            $print = DB::table('agendamiento')
+            ->where('situacion', '=', 'enviado')
+            ->orderBy('fecha', 'ASC')
+            ->orderBy('ciudad', 'ASC')
+            ->get();
+
+        } else {
+            $zona = auth()->user()->zona;
+            $cobertura = DB::table('cobertura')
+            ->where('titulo', '=', auth()->user()->zona)
+            ->get();
+
+            $query = DB::table('agendamiento');
+            foreach($cobertura as $co) {
+                $query->orWhere('ciudad', '=', $co->ciudad);
+                $query->where('situacion', '=', 'enviado');
+            }
+            $query->orderBy('fecha', 'ASC');
+            $query->orderBy('ciudad', 'ASC');
+            $agendamiento = $query->paginate(2);
+
+            $query2 = DB::table('agendamiento');
+            foreach($cobertura as $co) {
+                $query2->orWhere('ciudad', '=', $co->ciudad);
+                $query2->where('situacion', '=', 'enviado');
+            }
+            $query2->orderBy('fecha', 'ASC');
+            $query2->orderBy('ciudad', 'ASC');
+            $print = $query2->get();
+        }
+
+        $chofer = DB::table('choferes')
+        ->orderBy('nombre', 'ASC')
+        ->get();
+
+        $user = DB::table('users')
+        ->select('zona')
+        ->get();
+
+        $desde = $request->desde;
+        $hasta = $request->hasta;
+
+
+        return view('back.reportes.vistaReportes', compact('agendamiento', 'chofer', 'user', 'print', 'zona', 'desde', 'hasta'));
+    }
+
+    public function buscarAgendamientosReportes(Request $request) 
+    {
+        $zona = $request->select;
+        $desde = $request->desde;
+        $hasta = $request->hasta;
+        $cobertura = DB::table('cobertura')
+        ->where('titulo', '=', $request->select)
+        ->get();
+
+        if(($request->buscador == null) || ($request->buscador == 'null')) {
+            if($request->select == 'ver todo') {
+                
+                $query = DB::table('agendamiento');
+                if(($request->desde == null) || ($request->hasta == null)) {
+
+                } else {
+                    $query->whereBetween('agendamiento.fecha', [$request->desde, $request->hasta]);
+                }
+                if($request->asignado == 'ver todo') {
+
+                } else {
+                    $query->orWhere('personal_asignado', '=', $request->asignado);
+                }
+                
+                $query->where('situacion', '=', 'enviado');
+                $query->orderBy('fecha', 'ASC');
+                $query->orderBy('ciudad', 'ASC');
+                $agendamiento = $query->paginate(2);
+
+
+                $query2 = DB::table('agendamiento');
+                if(($request->desde == null) || ($request->hasta == null)) {
+
+                } else {
+                    $query2->whereBetween('agendamiento.fecha', [$request->desde, $request->hasta]);
+                }
+                if($request->asignado == 'ver todo') {
+
+                } else {
+                    $query->orWhere('personal_asignado', '=', $request->asignado);
+                }
+                $query2->where('situacion', '=', 'enviado');
+                $query2->orderBy('fecha', 'ASC');
+                $query2->orderBy('ciudad', 'ASC');
+                $print = $query2->get();
+
+            } else {
+
+                $query = DB::table('agendamiento');
+                foreach($cobertura as $co) {
+                    $query->orWhere('ciudad', '=', $co->ciudad);
+                    $query->where('situacion', '=', 'enviado');
+                    if($request->asignado == 'ver todo') {
+
+                    } else {
+                        $query->where('personal_asignado', '=', $request->asignado);
+                    }
+                    
+                    if(($request->desde == null) || ($request->hasta == null)) {
+
+                    } else {
+                        $query->whereBetween('agendamiento.fecha', [$request->desde, $request->hasta]);
+                        //$query->where('fecha', '=', $request->desde);
+                    }
+                    
+                }
+                $query->orderBy('fecha', 'ASC');
+                $query->orderBy('ciudad', 'ASC');
+                $agendamiento = $query->paginate(2);
+
+                $query2 = DB::table('agendamiento');
+                foreach($cobertura as $co) {
+                    $query2->orWhere('ciudad', '=', $co->ciudad);
+                    $query2->where('situacion', '=', 'enviado');
+                    if($request->asignado == 'ver todo') {
+
+                    } else {
+                        $query2->where('personal_asignado', '=', $request->asignado);
+                    }
+                    if(($request->desde == null) || ($request->hasta == null)) {
+
+                    } else {
+                        $query2->whereBetween('agendamiento.fecha', [$request->desde, $request->hasta]);
+                        //$query2->where('fecha', '=', $request->desde);
+                    }
+                    
+                }
+                $query2->orderBy('fecha', 'ASC');
+                $query2->orderBy('ciudad', 'ASC');
+                $print = $query2->get();
+
+            }
+        } else {
+            if($request->select == 'ver todo') {
+
+                $query = DB::table('agendamiento');
+                $query->where('nombre', 'LIKE', '%'.$request->buscador.'%');
+                if(($request->desde == null) || ($request->hasta == null)) {
+
+                } else {
+                    $query->whereBetween('agendamiento.fecha', [$request->desde, $request->hasta]);
+                }
+                if($request->asignado == 'ver todo') {
+
+                } else {
+                    $query->where('personal_asignado', '=', $request->asignado);
+                }
+                
+                $query->where('situacion', '=', 'enviado');
+                $query->orderBy('fecha', 'ASC');
+                $query->orderBy('ciudad', 'ASC');
+                $agendamiento = $query->paginate(2);
+
+                $query2 = DB::table('agendamiento');
+                $query2->where('nombre', 'LIKE', '%'.$request->buscador.'%');
+                if($request->asignado == 'ver todo') {
+
+                } else {
+                    $query2->where('personal_asignado', '=', $request->asignado);
+                }
+                if(($request->desde == null) || ($request->hasta == null)) {
+
+                } else {
+                    $query2->whereBetween('agendamiento.fecha', [$request->desde, $request->hasta]);
+                }
+                
+                $query2->where('situacion', '=', 'enviado');
+                $query2->orderBy('fecha', 'ASC');
+                $query2->orderBy('ciudad', 'ASC');
+                $print = $query2->get();
+            } else {
+                $query = DB::table('agendamiento');
+                foreach($cobertura as $co) {
+                    $query->orWhere('ciudad', 'LIKE', '%'.$co->ciudad.'%');
+                    $query->where('nombre', 'LIKE', '%'.$request->buscador.'%');
+                    $query->where('situacion', '=', 'enviado');
+                    if($request->asignado == 'ver todo') {
+
+                    } else {
+                        $query->where('personal_asignado', '=', $request->asignado);
+                    }
+                    if(($request->desde == null)) {
+
+                    } else {
+                        $query->whereBetween('agendamiento.fecha', [$request->desde, $request->hasta]);
+                        //$query->where('fecha', '=', $request->desde);
+                    }
+                    
+                }
+                $query->orderBy('fecha', 'ASC');
+                $query->orderBy('ciudad', 'ASC');
+                $agendamiento = $query->paginate(2);
+
+                $query2 = DB::table('agendamiento');
+                foreach($cobertura as $co) {
+                    $query2->orWhere('ciudad', 'LIKE', '%'.$co->ciudad.'%');
+                    $query2->where('nombre', 'LIKE', '%'.$request->buscador.'%');
+                    $query2->where('situacion', '=', 'enviado');
+                    
+                    if(($request->desde == null)) {
+
+                    } else {
+                        $query2->whereBetween('agendamiento.fecha', [$request->desde, $request->hasta]);
+                        //$query2->where('fecha', '=', $request->desde);
+                    }
+                    if($request->asignado == 'ver todo') {
+
+                    } else {
+                        $query2->where('personal_asignado', '=', $request->asignado);
+                    }
+                    
+                }
+                $query2->orderBy('fecha', 'ASC');
+                $query2->orderBy('ciudad', 'ASC');
+                $print = $query2->get();
+
+            }
+        }
+
+        return view('back.reportes.tablaReportes', compact('agendamiento', 'print', 'zona', 'desde', 'hasta'));
     }
 }

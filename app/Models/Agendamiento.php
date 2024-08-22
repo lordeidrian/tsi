@@ -26,6 +26,7 @@ class Agendamiento extends Model
         'volumen', 
         'descripcion',
         'remitente', 
-        'situacion'
+        'situacion',
+        'personal_asignado'
     ];
 }

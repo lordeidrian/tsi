@@ -1,0 +1,116 @@
+<table class="table table-hover tabla">
+    <thead class="table-dark">
+        <tr>
+            <th style="width: 110px;">SITUACIÓN</th>
+            <th style="width: 110px;">FECHA CREADA</th>
+            <th style="width: 120px;">FECHA RETIRO</th>
+            <th class="w-auto">NOMBRE / EMPRESA</th>
+            <th class="w-auto">REMITENTE</th>
+            <th style="width: 110px;">TELÉFONO</th>
+            <th class="w-auto">DATOS</th>
+            <th class="w-auto">VOL.</th>
+            <th class="w-auto">DETALLE</th>
+            <th>PERSONAL ASIGNADO</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach($agendamiento as $ag)
+            @php
+                $fechaCreada = $ag->created_at;
+                $creada = date("d/m/Y H:i:s", strtotime($fechaCreada));
+        
+                $originalDate = $ag->fecha;
+                $newDate = date("d/m/Y", strtotime($originalDate));
+            @endphp
+            <tr>
+                <td>
+                    @if($ag->situacion == 'pendiente') 
+                        <span class="badge text-bg-danger p-3">PENDIENTE</span>
+                    @else   
+                        <span class="badge text-bg-success p-3">ENVIADO</span>
+                    @endif
+                </td>
+                <td>{{ $creada }}</td>
+                <td>{{ $newDate }}</td>
+                <td>{{ $ag->nombre }}</td>
+                <td>{{ $ag->remitente }}</td>
+                <td>{{ $ag->telefono }}</td>
+                <td>
+                    <p class="m-0"><b>Ciudad:</b> {{ $ag->ciudad }}</p> 
+                    <p class="m-0"><b>Barrio:</b> {{ $ag->barrio }}</p>
+                    <p class="m-0"><b>Dirección:</b> {{ $ag->direccion }}</p>
+                    <p class="m-0"><b>Refetencia:</b> {{ $ag->referencia }}</p>
+                </td>
+                <td>{{ $ag->volumen }}</td>
+                <td>{{ $ag->descripcion }}</td>
+                <td>{{ $ag->personal_asignado }}</td>
+            </tr>
+        @endforeach
+    </tbody>
+</table>
+
+<div class="col-12 paginate" style="text-align: right;">
+    {{ $agendamiento->links() }}
+</div>
+
+
+<div class="col-12" id="tabla_impresion">
+
+    <style>
+        @media print {
+            * { color: black; background: white; }
+            table { font-size: 80%; }
+        }
+    </style>
+
+<table class="table table-hover tabla table-bordered" style="width: 100%;">
+    <thead>
+        <tr>
+            <th style="padding: 5px; border: 1px solid #a1a1a1; font-size: 20px; text-align: center;">
+                <img src="{{ asset('img/logo/logo-tsi.png') }}" style="width: 100px;" alt="">
+            </th>
+            <th colspan="3" style="padding: 5px; font-size: 15px; text-align: center; border: 1px solid #a1a1a1;">REPORTES DE AGENDAMIENTOS</th>
+            {{-- <th style="padding: 5px; font-size: 15px; text-align: left; border: 1px solid #a1a1a1;"><p>PERSONAL ASIGNADO:</p> <p id="nombre_personal" style="font-size: 20px;"></p></th>
+            <th style="padding: 5px; font-size: 15px; text-align: left; border: 1px solid #a1a1a1;"><p>ZONA:</p> <p>{{ $zona }}</p></th>
+            <th style="padding: 5px; font-size: 15px; text-align: left; border: 1px solid #a1a1a1;"><p>FECHA:</p> <p>21/08/2024</p></th> --}}
+            <th colspan="3" style="padding: 5px; font-size: 15px; text-align: left; border: 1px solid #a1a1a1;">
+                <p style="margin: 0; font-size: 24px;" id="nombre_personal"></p>
+                <p style="margin: 0; font-size: 17px;">ZONA: {{ $zona }}</p>
+                <p style="margin: 0; font-size: 17px;">FECHA DESDE: <span id="fecha_desde">{{ $desde }}</span></p>
+                <p style="margin: 0; font-size: 17px;">FECHA HASTA: <span id="fecha_hasta">{{ $hasta }}</span></p>
+            </th>
+        </tr>
+        {{-- <tr>
+            <th colspan="2" style="padding: 5px; font-size: 13px; text-align: left; border: 1px solid #a1a1a1;">FLETERO:</th>
+            <th colspan="3" style="padding: 5px; font-size: 13px; text-align: left; border: 1px solid #a1a1a1;">LEVANTADOR:</th>
+            <th colspan="2" style="padding: 5px; font-size: 13px; text-align: left; border: 1px solid #a1a1a1;">HORA DE SALIDA TSI:</th>
+        </tr>
+        <tr>
+            <th colspan="2" style="padding: 5px; font-size: 13px; text-align: left; border: 1px solid #a1a1a1;">CONDUCTOR:</th>
+            <th colspan="3" style="padding: 5px; font-size: 13px; text-align: left; border: 1px solid #a1a1a1;">MOVIL:</th>
+            <th colspan="2" style="padding: 5px; font-size: 13px; text-align: left; border: 1px solid #a1a1a1;">HORA DE LLEGADA TSI:</th>
+        </tr> --}}
+        <tr>
+            <th style="padding: 5px; font-size: 12px; text-align: left; border: 1px solid #a1a1a1;">NOMBRE Y APELLIDO</th>
+            <th style="padding: 5px; font-size: 12px; text-align: left; border: 1px solid #a1a1a1;">DIRECCIÓN</th>
+            <th style="padding: 5px; font-size: 12px; text-align: left; border: 1px solid #a1a1a1;">CANT.</th>
+            <th style="padding: 5px; font-size: 12px; text-align: left; border: 1px solid #a1a1a1;">TELÉFONO</th>
+            <th style="padding: 5px; font-size: 12px; text-align: left; border: 1px solid #a1a1a1;">AGENDAMIENTO GENERADO POR</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach($print as $ag)
+            <tr class="tabla_resultado_asignacion" data-id="{{ $ag->id }}">
+                <td style="padding: 5px; border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; border-left: 1px solid #a1a1a1;">{{ $ag->nombre }}</td>
+                <td style="padding: 5px; border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1;">{{ $ag->direccion }}</td>
+                <td style="padding: 5px; border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1;">{{ $ag->volumen }}</td>
+                <td style="padding: 5px; border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1;">{{ $ag->telefono }}</td>
+                <td style="padding: 5px; border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1;">{{ $ag->remitente }}</td>
+            </tr>
+        @endforeach
+            
+    </tbody>
+</table>
+
+</div>

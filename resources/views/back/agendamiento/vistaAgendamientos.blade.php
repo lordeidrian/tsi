@@ -6,6 +6,25 @@
         .pagination {
             justify-content: end;
         }
+        #tabla_impresion {
+            display: none;
+        }
+
+        @media screen and (max-width: 991px) {
+            .tabla_agendamiento {
+                overflow-x: scroll;
+            }
+            .tabla {
+                width: 2000px;
+                font-size: 12px;
+            }
+            .tabla tr th {
+                font-size: 10px;
+            }
+            .tabla tr td {
+                padding: 5px;
+            }
+        }
     </style>
 
     <div class="col-12 mt-3">
@@ -15,26 +34,57 @@
                     <div class="col 12">
                         <div class="row">
 
-                            <div class="col-12 mb-3">
+                            <div class="col-12 mb-3 p-3 pt-0 pb-0">
+                                <div class="col-lg-12 mb-3 text-center">
+                                    <h4>AGENDAMIENTOS PARA RETIRO DE ENCOMIENDAS</h4>
+                                </div>
                                 <div class="row">
-                                    <div class="col-lg-4 pt-4">
-                                        <h4>AGENDAMIENTOS</h4>
+                                    
+                                    <div class="col-lg-3">
+                                        @if(auth()->user()->perfil == 'SUPERADMIN')
+                                            <div class="form-floating">
+                                                <select class="form-control" onchange="buscar()" id="buscadorZona" style="border-radius: 0;">
+                                                        <option value="ver todo">VER TODO</option>
+                                                        <option value="Asunción">Asunción</option>
+                                                        <option value="Ciudad del Este">Ciudad del este</option>
+                                                    {{-- @foreach($user as $u)
+                                                        <option value="{{ $u->zona }}">{{ mb_strtoupper($u->zona) }}</option>
+                                                    @endforeach --}}
+                                                </select>
+                                                <label for="buscador">ZONA</label>
+                                            </div>
+                                        @else   
+                                            <div class="form-floating">
+                                                <input type="text" id="buscadorZona" value="{{ auth()->user()->zona }}" readonly class="form-control border">
+                                                <label for="buscador">ZONA</label>
+                                            </div>
+                                        @endif
                                     </div>
+
                                     <div class="col-lg-3">
                                         <div class="form-floating">
-                                            <input type="text" class="form-control" id="buscador" onkeyup="buscar()" placeholder="BUSCAR">
-                                            <label for="buscador">ZONA</label>
+                                            <input type="date" class="form-control border" id="desde" onchange="buscar()" placeholder="BUSCAR">
+                                            <label for="buscador">FECHA</label>
                                         </div>
                                     </div>
+
+                                    {{-- <div class="col-lg-2 col-6">
+                                        <div class="form-floating">
+                                            <input type="date" class="form-control border" id="hasta" onchange="buscar()" placeholder="BUSCAR">
+                                            <label for="buscador">HASTA</label>
+                                        </div>
+                                    </div> --}}
+
                                     <div class="col-lg-3">
                                         <div class="form-floating">
-                                            <input type="text" class="form-control" id="buscador" onkeyup="buscar()" placeholder="BUSCAR">
+                                            <input type="text" class="form-control border" id="buscador" onkeyup="buscar()">
                                             <label for="buscador">BUSCAR</label>
                                         </div>
                                     </div>
-                                    <div class="col-lg-2">
-                                        <button class="btn btn-secondary h-100 w-50" data-bs-toggle="modal" data-bs-target="#modalChoferes" style="font-size: 12px; float: left; border-radius: 0;">+ CHOFERES</button>
-                                        <button class="btn btn-dark h-100 w-50" onclick="agregarAgendamientoModal()" data-bs-toggle="modal" data-bs-target="#modalAgregarAgendamiento" style="font-size: 12px; border-radius: 0;">+ AGREGAR</button>
+                                    <div class="col-lg-3 mt-lg-0 mt-3">
+                                        <button class="btn btn-dark h-100" onclick="agregarAgendamientoModal()" data-bs-toggle="modal" data-bs-target="#modalAgregarAgendamiento" style="float: right; font-size: 12px; border-radius: 0; margin-right: 5px;">+ AGREGAR</button>
+                                        <button class="btn btn-secondary h-100" data-bs-toggle="modal" data-bs-target="#modalChoferes" style="font-size: 12px; float: right; border-radius: 0; margin-right: 5px;">+ CHOFER</button>
+                                        <button class="btn btn-success h-100" data-bs-toggle="modal" data-bs-target="#modalImprimir" style="font-size: 12px; float: right; border-radius: 0; margin-right: 5px;"><i class="fa-solid fa-print"></i> IMPRIMIR</button>
                                     </div>
                                 </div>
                                 
@@ -54,6 +104,43 @@
             </div> 
         </div>
     </div>
+
+    <!-- Modal Imprimir-->
+    <div class="modal fade" id="modalImprimir" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <p class="mb-0">IMPRIMIR AGENDAMIENTO</p>
+                    <button type="button" class="btn-close" onclick="reload()"></button>
+                </div>
+                <form action="" id="imprimirAgendamiento">
+                    <div class="modal-body pt-5 pb-5">
+                        <div class="col-12 text-center">
+                            <div class="col-12 text-primary mb-4">
+                                <i class="fa-solid fa-print" style="font-size: 80px;"></i>
+                            </div>
+                            <div class="col-12 text-center">
+                                <p>Asignar personal</p>
+                            </div>
+                            <div class="form-floating">
+                                <select name="personal" id="personal" onchange="asignarPersonal()" class="form-control">
+                                    <option value="" disable selected>Seleccione personal ..</option>
+                                    @foreach($chofer as $ch)
+                                        <option value="{{ $ch->nombre }}">{{ $ch->nombre }}</option>
+                                    @endforeach
+                                </select>
+                                <label for="">ASIGNAR PERSNAL</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer" style="justify-content: center;">
+                        <button type="button" onclick="printDiv()" class="btn btn-warning p-4">IMPRIMIR</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
 
     <!-- Modal AGREGAR AGENDAMIENTO -->
     <div class="modal fade" id="modalAgregarAgendamiento" data-bs-backdrop="static" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
@@ -275,6 +362,64 @@
 
     <script src="{{ asset('js/jquery.js') }}"></script>
     <script>
+        function reload() {
+            location.reload();
+        }
+
+        function asignarPersonal() {
+            var personal = $('#personal').val();
+            $('#nombre_personal').text(personal);
+        }
+
+
+        function printDiv() {
+
+            var personal = $('#personal').val();
+
+            var formData = new FormData(); 
+            var array = [];
+
+            $('.tabla_resultado_asignacion').each(function(index, data) {
+                var id = $(data).data('id');
+                array.push({
+                    id: id, 
+                });
+            });
+            formData.append('personal', personal);
+            formData.append('_token', "{{ csrf_token() }}");
+            formData.append('array', JSON.stringify(array));
+
+            $.ajax({
+                type: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                url: "{{ route('back.asignarPersonal') }}",
+                success: function(data) {
+                    var divToPrint = document.getElementById("tabla_impresion");
+                    newWin = window.open("", "newWin");
+
+                    var htmlToPrint = '' +
+                        '<style type="text/css">' +
+                        'table {border: 1px solid #c5c5c5}'+
+                        'table th, table td {' +
+                        'border-top:1px solid #c5c5c5;' +
+                        'padding:0.5em;' +
+                        'margin: 0;'+
+                        '}' +
+                        '</style>';
+                    htmlToPrint += divToPrint.outerHTML;
+
+                    newWin.document.write(divToPrint.outerHTML);
+                    setTimeout(function () {
+                        newWin.print();
+                        newWin.close();
+                    }, 1000);
+                }
+            })
+
+        }
+
         function agregarAgendamientoModal() {
             $.ajax({
                 type: "GET", 
@@ -393,11 +538,14 @@
         });
 
         function buscar() {
-            var nombre = $('#buscador').val();
-
+            var buscador = $('#buscador').val();
+            var select = $('#buscadorZona').val();
+            var desde = $('#desde').val();
+            // var hasta = $('#hasta').val();
             $.ajax({
-                url:"{{ route('back.buscarAgendamientos') }}",
-                data:{nombre:nombre},
+                type: "GET",
+                url:"{{ route('back.buscarPorZona') }}",
+                data:{buscador: buscador, select: select, desde: desde},
                 
                 success:function(data)
                 {
@@ -506,6 +654,7 @@
             })
 
         }
+
     </script>
 
 </x-app-layout>

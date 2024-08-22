@@ -64,21 +64,55 @@ Route::middleware([
         // ->get();
 
         if(auth()->user()->perfil == 'SUPERADMIN') {
+            $zona = 'TODA LA ZONA';
+
             $agendamiento = DB::table('agendamiento')
+            ->where('situacion', '=', 'pendiente')
             ->orderBy('fecha', 'ASC')
+            ->orderBy('ciudad', 'ASC')
             ->paginate(10);
+
+            $print = DB::table('agendamiento')
+            ->where('situacion', '=', 'pendiente')
+            ->orderBy('fecha', 'ASC')
+            ->orderBy('ciudad', 'ASC')
+            ->get();
+
         } else {
-            $agendamiento = DB::table('agendamiento')
-            ->where('ciudad', 'LIKE', '%'.auth()->user()->zona.'%')
-            ->orderBy('fecha', 'ASC')
-            ->paginate(10);
+            $zona = auth()->user()->zona;
+            $cobertura = DB::table('cobertura')
+            ->where('titulo', '=', auth()->user()->zona)
+            ->get();
+
+            $query = DB::table('agendamiento');
+            foreach($cobertura as $co) {
+                $query->orWhere('ciudad', '=', $co->ciudad);
+                $query->where('situacion', '=', 'pendiente');
+            }
+            $query->orderBy('fecha', 'ASC');
+            $query->orderBy('ciudad', 'ASC');
+            $agendamiento = $query->paginate(10);
+
+            $query2 = DB::table('agendamiento');
+            foreach($cobertura as $co) {
+                $query2->orWhere('ciudad', '=', $co->ciudad);
+                $query2->where('situacion', '=', 'pendiente');
+            }
+            $query2->orderBy('fecha', 'ASC');
+            $query2->orderBy('ciudad', 'ASC');
+            $print = $query2->get();
         }
 
         $chofer = DB::table('choferes')
         ->orderBy('nombre', 'ASC')
         ->get();
 
-        return view('back.agendamiento.vistaAgendamientos', compact('agendamiento', 'chofer'));
+        $user = DB::table('users')
+        ->select('zona')
+        ->get();
+        
+
+        return view('back.agendamiento.vistaAgendamientos', compact('agendamiento', 'chofer', 'user', 'print', 'zona'));
     })->name('dashboard');
 });
 
@@ -119,6 +153,12 @@ Route::group(['middleware' => ['auth']], function () {
 
     Route::post('agregar_agendamiento_modal', [BackController::class, 'agregar_agendamiento_modal'])->name('back.agregar_agendamiento_modal');
 
+    Route::get('buscarPorZona', [BackController::class, 'buscarPorZona'])->name('back.buscarPorZona');
+
+    Route::post('asignarPersonal', [BackController::class, 'asignarPersonal'])->name('back.asignarPersonal');
+
+
+    
     Route::get('usuario', [BackController::class, 'vistaUsuario'])->name('back.usuario');
 
     Route::post('agregarUsuario', [BackController::class, 'agregarUsuario'])->name('back.agregarUsuario');
@@ -128,4 +168,8 @@ Route::group(['middleware' => ['auth']], function () {
     Route::get('buscarUsuario', [BackController::class, 'buscarUsuario'])->name('back.buscarUsuario');
 
     Route::post('eliminarUsuario', [BackController::class, 'eliminarUsuario'])->name('back.eliminarUsuario');
+
+    Route::get('reportes', [BackController::class, 'vistaReportes'])->name('back.reportes');
+
+    Route::get('buscarAgendamientosReportes', [BackController::class, 'buscarAgendamientosReportes'])->name('back.buscarAgendamientosReportes');
 });

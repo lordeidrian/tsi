@@ -42,7 +42,7 @@
                                 <div class="row">
                                     
 
-                                    <div class="col-lg-2">
+                                    <div class="col-lg-2 mb-lg-0 mb-2">
                                         @if(auth()->user()->perfil == 'SUPERADMIN')
                                             <div class="form-floating">
                                                 <select class="form-control" onchange="buscar()" id="buscadorZona" style="border-radius: 0;">
@@ -60,21 +60,21 @@
                                         @endif
                                     </div>
 
-                                    <div class="col-lg-2 col-6">
+                                    <div class="col-lg-2 col-6 mb-lg-0 mb-2">
                                         <div class="form-floating">
                                             <input type="date" class="form-control border" id="desde" placeholder="BUSCAR">
                                             <label for="buscador">DESDE</label>
                                         </div>
                                     </div>
 
-                                    <div class="col-lg-2 col-6">
+                                    <div class="col-lg-2 col-6 mb-lg-0 mb-2">
                                         <div class="form-floating">
                                             <input type="date" class="form-control border" id="hasta" onchange="buscar()" placeholder="BUSCAR">
                                             <label for="buscador">HASTA</label>
                                         </div>
                                     </div>
 
-                                    <div class="col-lg-2">
+                                    <div class="col-lg-2 mb-lg-0 mb-2">
                                         <div class="form-floating">
                                             <select name="asignado" id="asignado" onchange="buscar()" class="form-control">
                                                 <option value="ver todo">VER TODO</option>
@@ -86,14 +86,14 @@
                                         </div>
                                     </div>
 
-                                    <div class="col-lg-3">
+                                    <div class="col-lg-3 mb-lg-0 mb-2">
                                         <div class="form-floating">
                                             <input type="text" class="form-control border" id="buscador" onkeyup="buscar()" placeholder="BUSCAR">
                                             <label for="buscador">BUSCAR</label>
                                         </div>
                                     </div>
                                     <div class="col-lg-1 mt-lg-0 mt-3">
-                                        <button class="btn btn-success h-100 w-100" onclick="printDiv()" style="font-size: 12px; float: right; border-radius: 0; margin-right: 5px;"><i class="fa-solid fa-print"></i> IMPRIMIR</button>
+                                        <button class="btn btn-success h-100 w-100" onclick="printDiv()" style="font-size: 12px; float: right; border-radius: 0;"><i class="fa-solid fa-print"></i> IMPRIMIR</button>
                                     </div>
                                 </div>
                                 

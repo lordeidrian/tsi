@@ -68,12 +68,14 @@ Route::middleware([
 
             $agendamiento = DB::table('agendamiento')
             ->where('situacion', '=', 'pendiente')
+            ->where('fecha', '=', date('Y-m-d'))
             ->orderBy('fecha', 'ASC')
             ->orderBy('ciudad', 'ASC')
             ->paginate(10);
 
             $print = DB::table('agendamiento')
             ->where('situacion', '=', 'pendiente')
+            ->where('fecha', '=', date('Y-m-d'))
             ->orderBy('fecha', 'ASC')
             ->orderBy('ciudad', 'ASC')
             ->get();
@@ -85,6 +87,7 @@ Route::middleware([
             ->get();
 
             $query = DB::table('agendamiento');
+            $query->where('fecha', '=', date('Y-m-d'));
             foreach($cobertura as $co) {
                 $query->orWhere('ciudad', '=', $co->ciudad);
                 $query->where('situacion', '=', 'pendiente');
@@ -94,6 +97,7 @@ Route::middleware([
             $agendamiento = $query->paginate(10);
 
             $query2 = DB::table('agendamiento');
+            $query2->where('fecha', '=', date('Y-m-d'));
             foreach($cobertura as $co) {
                 $query2->orWhere('ciudad', '=', $co->ciudad);
                 $query2->where('situacion', '=', 'pendiente');
@@ -110,9 +114,11 @@ Route::middleware([
         $user = DB::table('users')
         ->select('zona')
         ->get();
+
+        $fecha = date('Y-m-d');
         
 
-        return view('back.agendamiento.vistaAgendamientos', compact('agendamiento', 'chofer', 'user', 'print', 'zona'));
+        return view('back.agendamiento.vistaAgendamientos', compact('agendamiento', 'chofer', 'user', 'print', 'zona', 'fecha'));
     })->name('dashboard');
 });
 

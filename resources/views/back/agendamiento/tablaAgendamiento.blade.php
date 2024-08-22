@@ -88,7 +88,14 @@
                 <th colspan="5" style="padding: 5px; font-size: 15px; text-align: left; border: 1px solid #a1a1a1;">
                     <p style="margin: 0; font-size: 24px;" id="nombre_personal"></p>
                     <p style="margin: 0; font-size: 17px;">ZONA: {{ $zona }}</p>
-                    <p style="margin: 0; font-size: 17px;">FECHA: 21/08/2024</p>
+                    <p style="margin: 0; font-size: 17px;">
+                        FECHA: 
+                        @php
+                            $fechaCreada = $fecha;
+                            $creada = date("d/m/Y", strtotime($fechaCreada));
+                        @endphp
+                        {{ $creada }}
+                    </p>
                 </th>
             </tr>
             <tr>

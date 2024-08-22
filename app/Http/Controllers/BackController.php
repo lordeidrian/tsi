@@ -155,6 +155,7 @@ class BackController extends Controller
     public function buscarPorZona(Request $request) 
     {
         $zona = $request->select;
+        $fecha = $request->desde;
         $cobertura = DB::table('cobertura')
         ->where('titulo', '=', $request->select)
         ->get();
@@ -270,7 +271,7 @@ class BackController extends Controller
             }
         }
 
-        return view('back.agendamiento.tablaAgendamiento', compact('agendamiento', 'print', 'zona'));
+        return view('back.agendamiento.tablaAgendamiento', compact('agendamiento', 'print', 'zona', 'fecha'));
     }
 
     public function agrgarChofer(Request $request) 

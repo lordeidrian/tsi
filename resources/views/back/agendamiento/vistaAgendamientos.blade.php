@@ -63,7 +63,7 @@
 
                                     <div class="col-lg-3">
                                         <div class="form-floating">
-                                            <input type="date" class="form-control border" id="desde" onchange="buscar()" placeholder="BUSCAR">
+                                            <input type="date" class="form-control border" value="{{ date('Y-m-d') }}" id="desde" onchange="buscar()" placeholder="BUSCAR">
                                             <label for="buscador">FECHA</label>
                                         </div>
                                     </div>

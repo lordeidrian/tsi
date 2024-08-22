@@ -74,7 +74,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="col-lg-2 col-6">
+                                    <div class="col-lg-2">
                                         <div class="form-floating">
                                             <select name="asignado" id="asignado" onchange="buscar()" class="form-control">
                                                 <option value="ver todo">VER TODO</option>

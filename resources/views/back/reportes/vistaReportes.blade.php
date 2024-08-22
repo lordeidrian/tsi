@@ -12,7 +12,7 @@
         }
 
         @media screen and (max-width: 991px) {
-            .tabla_agendamiento {
+            .tabla_reportes {
                 overflow-x: scroll;
             }
             .tabla {

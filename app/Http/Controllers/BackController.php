@@ -183,7 +183,7 @@ class BackController extends Controller
 
                 $query = DB::table('agendamiento');
                 foreach($cobertura as $co) {
-                    $query->orWhere('ciudad', '=', $co->ciudad);
+                    $query->orWhere('ciudad', 'LIKE', '%'.$co->ciudad.'%');
                     $query->where('situacion', '=', 'pendiente');
                     
                     if(($request->desde == null)) {
@@ -199,7 +199,7 @@ class BackController extends Controller
 
                 $query2 = DB::table('agendamiento');
                 foreach($cobertura as $co) {
-                    $query2->orWhere('ciudad', '=', $co->ciudad);
+                    $query2->orWhere('ciudad', 'LIKE', '%'.$co->ciudad.'%');
                     $query2->where('situacion', '=', 'pendiente');
                     
                     if(($request->desde == null)) {

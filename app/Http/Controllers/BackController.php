@@ -165,7 +165,7 @@ class BackController extends Controller
             $query->where('agendamiento.fecha', '=', $request->desde);
         } else {
             foreach($cobertura as $co) {
-                $query->orWhere('agendamiento.ciudad', '=', $co->ciudad);
+                $query->orWhere('agendamiento.ciudad', 'like', '%'.$co->ciudad.'%');
             }
         }
         $query->where('agendamiento.fecha', '=', $request->desde);
@@ -183,7 +183,7 @@ class BackController extends Controller
             $query2->where('agendamiento.fecha', '=', $request->desde);
         } else {
             foreach($cobertura as $co2) {
-                $query2->orWhere('agendamiento.ciudad', '=', $co2->ciudad);
+                $query2->orWhere('agendamiento.ciudad', 'like', '%'.$co2->ciudad.'%');
             }
         }
         $query2->where('agendamiento.fecha', '=', $request->desde);

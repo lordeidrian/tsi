@@ -173,6 +173,9 @@
                     <div class="col-12">
                         <div class="col-12">
                             <h5>El servicio solo está disponible solo en Asunción y alrededores.</h5>
+                            <p class="mb-0">
+                                Horarios de agendamiento lunes a viernes, de 7:00 a 12:00 horas. Verifique los destinos disponibles antes de agendar.
+                            </p>
                             <p class="mb-0">Déjanos tus datos y nos comunicaremos contigo en la brevedad posible.</p>
                             <p><span class="text-danger">*</span> Campos obligatorios</p>
                         </div>

@@ -67,14 +67,14 @@ Route::middleware([
             $zona = 'TODA LA ZONA';
 
             $agendamiento = DB::table('agendamiento')
-            ->where('situacion', '=', 'pendiente')
+            //->where('situacion', '=', 'pendiente')
             ->where('fecha', '=', date('Y-m-d'))
             ->orderBy('fecha', 'ASC')
             ->orderBy('ciudad', 'ASC')
             ->paginate(10);
 
             $print = DB::table('agendamiento')
-            ->where('situacion', '=', 'pendiente')
+            //->where('situacion', '=', 'pendiente')
             ->where('fecha', '=', date('Y-m-d'))
             ->orderBy('fecha', 'ASC')
             ->orderBy('ciudad', 'ASC')
@@ -90,7 +90,7 @@ Route::middleware([
             $query->where('fecha', '=', date('Y-m-d'));
             foreach($cobertura as $co) {
                 $query->orWhere('ciudad', '=', $co->ciudad);
-                $query->where('situacion', '=', 'pendiente');
+                //$query->where('situacion', '=', 'pendiente');
             }
             $query->orderBy('fecha', 'ASC');
             $query->orderBy('ciudad', 'ASC');
@@ -100,7 +100,7 @@ Route::middleware([
             $query2->where('fecha', '=', date('Y-m-d'));
             foreach($cobertura as $co) {
                 $query2->orWhere('ciudad', '=', $co->ciudad);
-                $query2->where('situacion', '=', 'pendiente');
+                //$query2->where('situacion', '=', 'pendiente');
             }
             $query2->orderBy('fecha', 'ASC');
             $query2->orderBy('ciudad', 'ASC');

@@ -160,52 +160,19 @@ class BackController extends Controller
         ->where('titulo', '=', $request->select)
         ->get();
 
-        // $query = DB::table('agendamiento');
-        // if($request->select == 'Todos') {
-        //     $query->where('agendamiento.fecha', '=', $request->desde);
-        // } else {
-        //     foreach($cobertura as $co) {
-        //         $query->orWhere('agendamiento.ciudad', 'like', '%'.$co->ciudad.'%');
-        //     }
-        // }
-        // $query->where('agendamiento.fecha', '=', $request->desde);
-        // $query->where('situacion', '=', 'pendiente');
-        // $query->orderBy('fecha', 'ASC');
-        // $query->orderBy('ciudad', 'ASC');
-        // $agendamiento = $query->paginate(10);
-
-
-
-
-
-        // $query2 = DB::table('agendamiento');
-        // if($request->select == 'Todos') {
-        //     $query2->where('agendamiento.fecha', '=', $request->desde);
-        // } else {
-        //     foreach($cobertura as $co2) {
-        //         $query2->orWhere('agendamiento.ciudad', 'like', '%'.$co2->ciudad.'%');
-        //     }
-        // }
-        // $query2->where('agendamiento.fecha', '=', $request->desde);
-        // $query2->where('situacion', '=', 'pendiente');
-        // $query2->orderBy('fecha', 'ASC');
-        // $query2->orderBy('ciudad', 'ASC');
-        // $print = $query->paginate(10);
-        
-
         if(($request->buscador == null) || ($request->buscador == 'null')) {
             if($request->select == 'ver todo') {
                 
                 $agendamiento = DB::table('agendamiento')
                 ->where('agendamiento.fecha', '=', $request->desde)
-                ->where('situacion', '=', 'pendiente')
+                //->where('situacion', '=', 'pendiente')
                 ->orderBy('fecha', 'ASC')
                 ->orderBy('ciudad', 'ASC')
                 ->paginate(10);
 
                 $print = DB::table('agendamiento')
                 ->where('agendamiento.fecha', '=', $request->desde)
-                ->where('situacion', '=', 'pendiente')
+                //->where('situacion', '=', 'pendiente')
                 ->orderBy('fecha', 'ASC')
                 ->orderBy('ciudad', 'ASC')
                 ->get();
@@ -215,7 +182,7 @@ class BackController extends Controller
                 $query = DB::table('agendamiento');
                 foreach($cobertura as $co) {
                     $query->orWhere('ciudad', 'LIKE', '%'.$co->ciudad.'%');
-                    $query->where('situacion', '=', 'pendiente');
+                    //$query->where('situacion', '=', 'pendiente');
                     
                     if(($request->desde == null)) {
 
@@ -230,7 +197,7 @@ class BackController extends Controller
                 $query2 = DB::table('agendamiento');
                 foreach($cobertura as $co) {
                     $query2->orWhere('ciudad', 'LIKE', '%'.$co->ciudad.'%');
-                    $query2->where('situacion', '=', 'pendiente');
+                    //$query2->where('situacion', '=', 'pendiente');
                     
                     if(($request->desde == null)) {
 
@@ -247,7 +214,7 @@ class BackController extends Controller
             if($request->select == 'ver todo') {
                 $agendamiento = DB::table('agendamiento')
                 ->where('nombre', 'LIKE', '%'.$request->buscador.'%')
-                ->where('situacion', '=', 'pendiente')
+                //->where('situacion', '=', 'pendiente')
                 ->where('agendamiento.fecha', '=', $request->desde)
                 ->orderBy('fecha', 'ASC')
                 ->orderBy('ciudad', 'ASC')
@@ -255,7 +222,7 @@ class BackController extends Controller
 
                 $print = DB::table('agendamiento')
                 ->where('nombre', 'LIKE', '%'.$request->buscador.'%')
-                ->where('situacion', '=', 'pendiente')
+                //->where('situacion', '=', 'pendiente')
                 ->where('agendamiento.fecha', '=', $request->desde)
                 ->orderBy('fecha', 'ASC')
                 ->orderBy('ciudad', 'ASC')
@@ -265,7 +232,7 @@ class BackController extends Controller
                 foreach($cobertura as $co) {
                     $query->orWhere('ciudad', 'LIKE', '%'.$co->ciudad.'%');
                     $query->where('nombre', 'LIKE', '%'.$request->buscador.'%');
-                    $query->where('situacion', '=', 'pendiente');
+                    //$query->where('situacion', '=', 'pendiente');
                     
                     if(($request->desde == null)) {
 
@@ -281,7 +248,7 @@ class BackController extends Controller
                 foreach($cobertura as $co) {
                     $query2->orWhere('ciudad', 'LIKE', '%'.$co->ciudad.'%');
                     $query2->where('nombre', 'LIKE', '%'.$request->buscador.'%');
-                    $query2->where('situacion', '=', 'pendiente');
+                    //$query2->where('situacion', '=', 'pendiente');
                     
                     if(($request->desde == null)) {
 
@@ -493,7 +460,7 @@ class BackController extends Controller
             ->where('situacion', '=', 'enviado')
             ->orderBy('fecha', 'ASC')
             ->orderBy('ciudad', 'ASC')
-            ->paginate(2);
+            ->paginate(5);
 
             $print = DB::table('agendamiento')
             ->where('situacion', '=', 'enviado')
@@ -514,7 +481,7 @@ class BackController extends Controller
             }
             $query->orderBy('fecha', 'ASC');
             $query->orderBy('ciudad', 'ASC');
-            $agendamiento = $query->paginate(2);
+            $agendamiento = $query->paginate(5);
 
             $query2 = DB::table('agendamiento');
             foreach($cobertura as $co) {
@@ -568,7 +535,7 @@ class BackController extends Controller
                 $query->where('situacion', '=', 'enviado');
                 $query->orderBy('fecha', 'ASC');
                 $query->orderBy('ciudad', 'ASC');
-                $agendamiento = $query->paginate(2);
+                $agendamiento = $query->paginate(5);
 
 
                 $query2 = DB::table('agendamiento');
@@ -609,7 +576,7 @@ class BackController extends Controller
                 }
                 $query->orderBy('fecha', 'ASC');
                 $query->orderBy('ciudad', 'ASC');
-                $agendamiento = $query->paginate(2);
+                $agendamiento = $query->paginate(5);
 
                 $query2 = DB::table('agendamiento');
                 foreach($cobertura as $co) {
@@ -652,7 +619,7 @@ class BackController extends Controller
                 $query->where('situacion', '=', 'enviado');
                 $query->orderBy('fecha', 'ASC');
                 $query->orderBy('ciudad', 'ASC');
-                $agendamiento = $query->paginate(2);
+                $agendamiento = $query->paginate(5);
 
                 $query2 = DB::table('agendamiento');
                 $query2->where('nombre', 'LIKE', '%'.$request->buscador.'%');
@@ -692,7 +659,7 @@ class BackController extends Controller
                 }
                 $query->orderBy('fecha', 'ASC');
                 $query->orderBy('ciudad', 'ASC');
-                $agendamiento = $query->paginate(2);
+                $agendamiento = $query->paginate(5);
 
                 $query2 = DB::table('agendamiento');
                 foreach($cobertura as $co) {

@@ -123,7 +123,7 @@
                                 <p>Asignar personal</p>
                             </div>
                             <div class="form-floating">
-                                <select name="personal" id="personal" onchange="asignarPersonal()" class="form-control">
+                                <select name="personal" required id="personal" onchange="asignarPersonal()" class="form-control">
                                     <option value="" disable selected>Seleccione personal ..</option>
                                     @foreach($chofer as $ch)
                                         <option value="{{ $ch->nombre }}">{{ $ch->nombre }}</option>
@@ -134,7 +134,7 @@
                         </div>
                     </div>
                     <div class="modal-footer" style="justify-content: center;">
-                        <button type="button" onclick="printDiv()" class="btn btn-warning p-4">IMPRIMIR</button>
+                        <button type="submit" class="btn btn-warning p-4">IMPRIMIR</button>
                     </div>
                 </form>
             </div>
@@ -371,8 +371,8 @@
             $('#nombre_personal').text(personal);
         }
 
-
-        function printDiv() {
+        $('#imprimirAgendamiento').submit(function(e) {
+            e.preventDefault();
 
             var personal = $('#personal').val();
 
@@ -417,8 +417,8 @@
                     }, 1000);
                 }
             })
+        })
 
-        }
 
         function agregarAgendamientoModal() {
             $.ajax({

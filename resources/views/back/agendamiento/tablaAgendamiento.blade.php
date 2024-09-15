@@ -78,17 +78,17 @@
     <table class="table table-hover tabla table-bordered" style="width: 100%;">
         <thead>
             <tr>
-                <th style="padding: 5px; border: 1px solid #a1a1a1; font-size: 20px; text-align: center;">
-                    <img src="{{ asset('img/logo/logo-tsi.png') }}" style="width: 100px;" alt="">
+                <th style="padding: 5px; border: 1px solid #a1a1a1; font-size: 10px; text-align: center;">
+                    <img src="{{ asset('img/logo/logo-tsi.png') }}" style="width: 70px;" alt="">
                 </th>
-                <th colspan="4" style="padding: 5px; font-size: 15px; text-align: center; border: 1px solid #a1a1a1;">HOJA DE RUTA</th>
+                <th colspan="4" style="padding: 5px; font-size: 13px; text-align: center; border: 1px solid #a1a1a1;">HOJA DE RUTA</th>
                 {{-- <th style="padding: 5px; font-size: 15px; text-align: left; border: 1px solid #a1a1a1;"><p>PERSONAL ASIGNADO:</p> <p id="nombre_personal" style="font-size: 20px;"></p></th>
                 <th style="padding: 5px; font-size: 15px; text-align: left; border: 1px solid #a1a1a1;"><p>ZONA:</p> <p>{{ $zona }}</p></th>
                 <th style="padding: 5px; font-size: 15px; text-align: left; border: 1px solid #a1a1a1;"><p>FECHA:</p> <p>21/08/2024</p></th> --}}
                 <th colspan="5" style="padding: 5px; font-size: 15px; text-align: left; border: 1px solid #a1a1a1;">
-                    <p style="margin: 0; font-size: 24px;" id="nombre_personal"></p>
-                    <p style="margin: 0; font-size: 17px;">ZONA: {{ $zona }}</p>
-                    <p style="margin: 0; font-size: 17px;">
+                    <p style="margin: 0; font-size: 15px;" id="nombre_personal"></p>
+                    <p style="margin: 0; font-size: 12px;">ZONA: {{ $zona }}</p>
+                    <p style="margin: 0; font-size: 12px;">
                         FECHA: 
                         @php
                             $fechaCreada = $fecha;
@@ -99,153 +99,306 @@
                 </th>
             </tr>
             <tr>
-                <th colspan="2" style="padding: 5px; font-size: 13px; text-align: left; border: 1px solid #a1a1a1;">FLETERO:</th>
-                <th colspan="3" style="padding: 5px; font-size: 13px; text-align: left; border: 1px solid #a1a1a1;">LEVANTADOR:</th>
-                <th colspan="2" style="padding: 5px; font-size: 13px; text-align: left; border: 1px solid #a1a1a1;">HORA DE SALIDA TSI:</th>
+                <th colspan="2" style="padding: 5px; font-size: 11px; text-align: left; border: 1px solid #a1a1a1;">FLETERO:</th>
+                <th colspan="3" style="padding: 5px; font-size: 11px; text-align: left; border: 1px solid #a1a1a1;">LEVANTADOR:</th>
+                <th colspan="2" style="padding: 5px; font-size: 11px; text-align: left; border: 1px solid #a1a1a1;">HORA DE SALIDA TSI:</th>
             </tr>
             <tr>
-                <th colspan="2" style="padding: 5px; font-size: 13px; text-align: left; border: 1px solid #a1a1a1;">CONDUCTOR:</th>
-                <th colspan="3" style="padding: 5px; font-size: 13px; text-align: left; border: 1px solid #a1a1a1;">MOVIL:</th>
-                <th colspan="2" style="padding: 5px; font-size: 13px; text-align: left; border: 1px solid #a1a1a1;">HORA DE LLEGADA TSI:</th>
+                <th colspan="2" style="padding: 5px; font-size: 11px; text-align: left; border: 1px solid #a1a1a1;">CONDUCTOR:</th>
+                <th colspan="3" style="padding: 5px; font-size: 11px; text-align: left; border: 1px solid #a1a1a1;">MOVIL:</th>
+                <th colspan="2" style="padding: 5px; font-size: 11px; text-align: left; border: 1px solid #a1a1a1;">HORA DE LLEGADA TSI:</th>
             </tr>
             <tr>
-                <th style="padding: 5px; font-size: 12px; text-align: left; border: 1px solid #a1a1a1;">NOMBRE Y APELLIDO</th>
-                <th style="padding: 5px; font-size: 12px; text-align: left; border: 1px solid #a1a1a1;">DIRECCIÓN</th>
-                <th style="padding: 5px; font-size: 12px; text-align: left; border: 1px solid #a1a1a1;">CANT.</th>
-                <th style="padding: 5px; font-size: 12px; text-align: left; border: 1px solid #a1a1a1;">TELÉFONO</th>
-                <th style="padding: 5px; font-size: 12px; text-align: left; border: 1px solid #a1a1a1;">HORA SALIDA</th>
-                <th style="padding: 5px; font-size: 12px; text-align: left; border: 1px solid #a1a1a1;">HORA LLEGADA</th>
-                <th style="padding: 5px; font-size: 12px; text-align: left; border: 1px solid #a1a1a1;">AGENDAMIENTO GENERADO POR</th>
+                <th style="padding: 5px; font-size: 10px; text-align: left; border: 1px solid #a1a1a1;">Nombre y Apellido</th>
+                <th style="padding: 5px; font-size: 10px; text-align: left; border: 1px solid #a1a1a1;">Dirección</th>
+                <th style="padding: 5px; font-size: 10px; text-align: left; border: 1px solid #a1a1a1;">Cant.</th>
+                <th style="padding: 5px; font-size: 10px; text-align: left; border: 1px solid #a1a1a1;">Teléfono</th>
+                <th style="padding: 5px; font-size: 10px; text-align: left; border: 1px solid #a1a1a1;">Hora salida</th>
+                <th style="padding: 5px; font-size: 10px; text-align: left; border: 1px solid #a1a1a1;">Hora llegada</th>
+                <th style="padding: 5px; font-size: 10px; text-align: left; border: 1px solid #a1a1a1;">Generado por.</th>
             </tr>
         </thead>
         <tbody>
             @foreach($print as $ag)
                 <tr class="tabla_resultado_asignacion" data-id="{{ $ag->id }}">
-                    <td style="padding: 5px; border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; border-left: 1px solid #a1a1a1;">{{ $ag->nombre }}</td>
-                    <td style="padding: 5px; border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1;">{{ $ag->direccion }}</td>
-                    <td style="padding: 5px; border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1;">{{ $ag->volumen }}</td>
-                    <td style="padding: 5px; border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1;">{{ $ag->telefono }}</td>
-                    <td style="padding: 5px; border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1;"></td>
-                    <td style="padding: 5px; border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1;"></td>
-                    <td style="padding: 5px; border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1;">{{ $ag->remitente }}</td>
+                    <td style="font-size: 10px; padding: 5px; border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; border-left: 1px solid #a1a1a1;">{{ $ag->nombre }}</td>
+                    <td style="font-size: 10px; padding: 5px; border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1;">{{ $ag->direccion }}</td>
+                    <td style="font-size: 10px; padding: 5px; border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1;">{{ $ag->volumen }}</td>
+                    <td style="font-size: 10px; padding: 5px; border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1;">{{ $ag->telefono }}</td>
+                    <td style="font-size: 10px; padding: 5px; border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1;"></td>
+                    <td style="font-size: 10px; padding: 5px; border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1;"></td>
+                    <td style="font-size: 10px; padding: 5px; border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1;">{{ $ag->remitente }}</td>
                 </tr>
             @endforeach
                 <tr>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; border-left: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
+                    <td style="margin: 0; border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; border-left: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="margin: 0; border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="margin: 0; border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="margin: 0; border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="margin: 0; border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="margin: 0; border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="margin: 0; border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
                 </tr>
                 <tr>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; border-left: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; border-left: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
                 </tr>
                 <tr>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; border-left: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; border-left: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
                 </tr>
                 <tr>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; border-left: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; border-left: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
                 </tr>
                 <tr>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; border-left: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; border-left: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
                 </tr>
                 <tr>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; border-left: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; border-left: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
                 </tr>
                 <tr>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; border-left: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; border-left: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
                 </tr>
                 <tr>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; border-left: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; border-left: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
                 </tr>
                 <tr>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; border-left: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; border-left: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
                 </tr>
                 <tr>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; border-left: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; border-left: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
                 </tr>
                 <tr>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; border-left: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; border-left: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
                 </tr>
                 <tr>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; border-left: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; border-left: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
                 </tr>
                 <tr>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; border-left: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
-                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 17px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; border-left: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                </tr>
+                <tr>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; border-left: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                </tr>
+                <tr>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; border-left: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                </tr>
+                <tr>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; border-left: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                </tr>
+                <tr>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; border-left: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                </tr>
+                <tr>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; border-left: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                </tr>
+                <tr>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; border-left: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                </tr>
+                <tr>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; border-left: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                </tr>
+                <tr>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; border-left: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                </tr>
+                <tr>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; border-left: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                </tr>
+                <tr>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; border-left: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                </tr>
+                <tr>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; border-left: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                </tr>
+                <tr>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; border-left: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                </tr>
+                <tr>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; border-left: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                </tr>
+                <tr>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; border-left: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                </tr>
+                <tr>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; border-left: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                </tr>
+                <tr>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; border-left: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                </tr>
+                <tr>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; border-left: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
+                    <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
                 </tr>
                 
                 

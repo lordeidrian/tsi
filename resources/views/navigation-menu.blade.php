@@ -1,4 +1,4 @@
-<nav x-data="{ open: false }" class="dark:bg-gray-800">
+<nav x-data="{ open: false }" class="dark:bg-gray-800 menu">
     <!-- Primary Navigation Menu -->
     <div class="max-w-12xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-16">
@@ -18,6 +18,10 @@
 
                     <x-nav-link href="{{ route('dashboard') }}" :active="request()->routeIs('dashboard')">
                         {{ __('AGENDAMIENTOS') }}
+                    </x-nav-link>
+
+                    <x-nav-link href="{{ route('back.zonaAgendamiento') }}" :active="request()->routeIs('back.zonaAgendamiento')">
+                        {{ __('ZONA') }}
                     </x-nav-link>
 
                     @if(auth()->user()->perfil == 'SUPERADMIN')

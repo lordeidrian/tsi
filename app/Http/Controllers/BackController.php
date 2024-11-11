@@ -11,6 +11,8 @@ use App\Models\User;
 use App\Models\Choferes;
 use App\Models\Agendamiento;
 use App\Models\Cobertura;
+use App\Models\ZonaCiudad;
+use App\Models\ZonaLocalidad;
 
 class BackController extends Controller
 {
@@ -108,9 +110,14 @@ class BackController extends Controller
         ->orderBy('nombre', 'ASC')
         ->get();
 
+        $ciudad = DB::table('zona_ciudad')
+        ->select('ciudad')
+        ->groupBy('ciudad')
+        ->orderby('ciudad', 'ASC')->get();
+
         $select = '';
 
-        return view('back.agendamiento.vistaAgendamientos', compact('agendamiento', 'chofer', 'select'));
+        return view('back.agendamiento.vistaAgendamientos', compact('agendamiento', 'chofer', 'select', 'ciudad')); 
     }
 
     public function buscarAgendamientos(Request $request) 
@@ -165,14 +172,12 @@ class BackController extends Controller
                 
                 $agendamiento = DB::table('agendamiento')
                 ->where('agendamiento.fecha', '=', $request->desde)
-                //->where('situacion', '=', 'pendiente')
                 ->orderBy('fecha', 'ASC')
                 ->orderBy('ciudad', 'ASC')
                 ->paginate(10);
 
                 $print = DB::table('agendamiento')
                 ->where('agendamiento.fecha', '=', $request->desde)
-                //->where('situacion', '=', 'pendiente')
                 ->orderBy('fecha', 'ASC')
                 ->orderBy('ciudad', 'ASC')
                 ->get();
@@ -182,7 +187,6 @@ class BackController extends Controller
                 $query = DB::table('agendamiento');
                 foreach($cobertura as $co) {
                     $query->orWhere('ciudad', 'LIKE', '%'.$co->ciudad.'%');
-                    //$query->where('situacion', '=', 'pendiente');
                     
                     if(($request->desde == null)) {
 
@@ -197,7 +201,6 @@ class BackController extends Controller
                 $query2 = DB::table('agendamiento');
                 foreach($cobertura as $co) {
                     $query2->orWhere('ciudad', 'LIKE', '%'.$co->ciudad.'%');
-                    //$query2->where('situacion', '=', 'pendiente');
                     
                     if(($request->desde == null)) {
 
@@ -214,7 +217,6 @@ class BackController extends Controller
             if($request->select == 'ver todo') {
                 $agendamiento = DB::table('agendamiento')
                 ->where('nombre', 'LIKE', '%'.$request->buscador.'%')
-                //->where('situacion', '=', 'pendiente')
                 ->where('agendamiento.fecha', '=', $request->desde)
                 ->orderBy('fecha', 'ASC')
                 ->orderBy('ciudad', 'ASC')
@@ -222,7 +224,6 @@ class BackController extends Controller
 
                 $print = DB::table('agendamiento')
                 ->where('nombre', 'LIKE', '%'.$request->buscador.'%')
-                //->where('situacion', '=', 'pendiente')
                 ->where('agendamiento.fecha', '=', $request->desde)
                 ->orderBy('fecha', 'ASC')
                 ->orderBy('ciudad', 'ASC')
@@ -232,7 +233,6 @@ class BackController extends Controller
                 foreach($cobertura as $co) {
                     $query->orWhere('ciudad', 'LIKE', '%'.$co->ciudad.'%');
                     $query->where('nombre', 'LIKE', '%'.$request->buscador.'%');
-                    //$query->where('situacion', '=', 'pendiente');
                     
                     if(($request->desde == null)) {
 
@@ -248,7 +248,6 @@ class BackController extends Controller
                 foreach($cobertura as $co) {
                     $query2->orWhere('ciudad', 'LIKE', '%'.$co->ciudad.'%');
                     $query2->where('nombre', 'LIKE', '%'.$request->buscador.'%');
-                    //$query2->where('situacion', '=', 'pendiente');
                     
                     if(($request->desde == null)) {
 
@@ -689,4 +688,137 @@ class BackController extends Controller
 
         return view('back.reportes.tablaReportes', compact('agendamiento', 'print', 'zona', 'desde', 'hasta'));
     }
+
+    public function zonaAgendamiento(Request $request) 
+    {
+        $ciudad = DB::table('zona_ciudad')
+        ->orderBy('ciudad', 'ASC')
+        ->orderBy('nombre', 'ASC')
+        ->get();
+
+        $localidad = DB::table('zona_localidad')
+        ->join('zona_ciudad', 'zona_ciudad.id', 'zona_localidad.id_zona_ciudad')
+        ->select('zona_localidad.id', 
+                'zona_localidad.id_zona_ciudad', 
+                'zona_localidad.localidad', 
+                'zona_ciudad.nombre', 
+                'zona_ciudad.ciudad')
+        ->orderBy('zona_ciudad.ciudad', 'ASC')
+        ->orderBy('zona_ciudad.nombre', 'ASC')
+        ->orderBy('zona_localidad.localidad', 'ASC')
+        ->get();
+
+        return view('back.zona.zonaAgendamiento', compact('ciudad', 'localidad'));
+    }
+
+    public function agregarZonaCiudad(Request $request) 
+    {
+        $ciudad = new ZonaCiudad();
+        $ciudad->nombre = $request->nombre; 
+        $ciudad->ciudad = $request->ciudad;
+        $ciudad->save();
+    }
+
+    public function editarZonaCiudad(Request $request) 
+    {
+        $ciudad = ZonaCiudad::whereid($request->id)->firstOrFail();
+        $ciudad->nombre = $request->nombre; 
+        $ciudad->ciudad = $request->ciudad;
+        $ciudad->save();
+    }
+
+    public function eliminarZonaCiudad(Request $request) 
+    {
+        $ciudad = ZonaCiudad::whereid($request->id)->firstOrFail();
+        $ciudad->delete();
+    }
+
+    public function agregarZona(Request $request) 
+    {
+        $localidad = new ZonaLocalidad();
+        $localidad->id_zona_ciudad = $request->id_ciudad;
+        $localidad->localidad = $request->localidad; 
+        $localidad->save();
+    }
+
+    public function enviarParaEditarLocalidad(Request $request) 
+    {
+        $localidad = DB::table('zona_localidad')
+        ->join('zona_ciudad', 'zona_ciudad.id', 'zona_localidad.id_zona_ciudad')
+        ->select('zona_localidad.id', 
+                'zona_localidad.id_zona_ciudad', 
+                'zona_localidad.localidad', 
+                'zona_ciudad.nombre', 
+                'zona_ciudad.ciudad')
+        ->where('zona_localidad.id', '=', $request->id)
+        ->first();
+
+        return compact('localidad');
+    }
+
+    public function editarLocalidad(Request $request) 
+    {
+        $localidad = ZonaLocalidad::whereid($request->id)->firstOrFail();
+        $localidad->id_zona_ciudad = $request->id_ciudad;
+        $localidad->localidad = $request->localidad; 
+        $localidad->save();
+    }
+
+    public function eliminarLocalidad(Request $request) 
+    {
+        $localidad = ZonaLocalidad::whereid($request->id)->firstOrFail(); 
+        $localidad->delete();
+    }
+
+    public function buscarZonaSelect(Request $request) 
+    {
+        $ciudad = DB::table('zona_ciudad')
+        ->where('ciudad', '=', $request->ciudad)
+        ->orderBy('nombre', 'ASC')
+        ->get();
+
+        return compact('ciudad');
+    }
+
+    public function buscarAgendamientoPorZona(Request $request) 
+    {
+        $ZonaSeleccionada = DB::Table('zona_ciudad')
+        ->where('id', '=', $request->localidad)
+        ->first();
+
+        $zona = $ZonaSeleccionada->nombre;
+
+        $fecha = $request->desde;
+
+        $localidad = DB::table('zona_localidad')
+        ->where('id_zona_ciudad', '=', $request->localidad)
+        ->get(); 
+
+        $query = DB::table('agendamiento');
+        foreach($localidad as $l) {
+            $query->orwhere('barrio', '=', $l->localidad);
+            $query->where('fecha', '=', $fecha);
+        }
+        //$query->where('situacion', '=', 'enviado');
+        $query->orderBy('fecha', 'ASC');
+        $query->orderBy('ciudad', 'ASC');
+        $agendamiento = $query->paginate(10);
+
+        
+
+        // TABLA DE IMPRESION
+
+        $query2 = DB::table('agendamiento');
+        foreach($localidad as $l) {
+            $query2->orwhere('barrio', '=', $l->localidad);
+            $query->where('fecha', '=', $fecha);
+        }
+        //$query2->where('situacion', '=', 'enviado');
+        $query2->orderBy('fecha', 'ASC');
+        $query2->orderBy('ciudad', 'ASC');
+        $print = $query2->get();
+
+        return view('back.agendamiento.tablaAgendamiento', compact('agendamiento', 'print', 'zona', 'fecha'));
+    }
+
 }

@@ -216,14 +216,23 @@
                                 <option value="san antonio">San Antonio</option>
                                 <option value="nemby">Ñemby</option>
                             </select> --}}
-                            <input type="text" class="form-control" name="ciudad" id="ciudad" required>
+                            <select name="ciudad" id="ciudad" onchange="buscarBarrio()" class="form-control" required>
+                                <option value="" disabled selected>Seleccione ..</option>
+                                @foreach($ciudad as $c) 
+                                    <option value="{{ $c->ciudad }}">{{ $c->ciudad }}</option>
+                                @endforeach
+                            </select>
+                            {{-- <input type="text" class="form-control" name="ciudad" id="ciudad" required> --}}
                             <label for="fecha">CIUDAD <span class="text-danger">*</span></label>
                         </div>
                     </div>
 
                     <div class="col-lg-6">
                         <div class="form-floating mb-3">
-                            <input type="text" class="form-control" name="barrio" id="barrio" required>
+                            {{-- <input type="text" class="form-control" name="barrio" id="barrio" required> --}}
+                            <select name="barrio" id="barrio" class="form-control" required>
+
+                            </select>
                             <label for="fecha">BARRIO <span class="text-danger">*</span></label>
                         </div>
                     </div>
@@ -322,6 +331,25 @@
 <script src="{{ asset('js/jquery.js') }}"></script>
 
 <script>
+    function buscarBarrio() {
+        var ciudad = $('#ciudad').val();
+
+        $.ajax({
+            type: "GET", 
+            data: {ciudad: ciudad}, 
+            url: "{{ route('page.buscarCiudadAgendamiento') }}", 
+            success: function(data) {
+                var barrio = '';
+                barrio += '<option value="" selected disabled>Seleccione ..</option>';
+                for(var i = 0; i < data.localidad.length; i++) {
+                    barrio += '<option value="'+data.localidad[i].localidad+'">'+data.localidad[i].localidad+'</option>';
+                }
+
+                $('#barrio').empty().append(barrio);
+            }
+        })
+    }
+
     function enviar() {
         $('#formAgendamiento').trigger('reset');
         $('#modalNotificacion').modal('hide');

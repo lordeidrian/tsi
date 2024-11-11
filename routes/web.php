@@ -46,6 +46,8 @@ Route::get('contacto', [PageController::class, 'vistaContacto'])->name('page.vis
 
 Route::get('agendamiento', [PageController::class, 'vistaAgendamiento'])->name('page.vistaAgendamiento');
 
+Route::get('buscarCiudadAgendamiento', [PageController::class, 'buscarCiudadAgendamiento'])->name('page.buscarCiudadAgendamiento');
+
 Route::post('agregarAgendamiento', [PageController::class, 'agregarAgendamiento'])->name('page.agregarAgendamiento');
 
 Route::middleware([
@@ -80,6 +82,11 @@ Route::middleware([
             ->orderBy('ciudad', 'ASC')
             ->get();
 
+            $ciudad = DB::table('zona_ciudad')
+            ->select('ciudad')
+            ->groupBy('ciudad')
+            ->orderby('ciudad', 'ASC')->get();
+
         } else {
             $zona = auth()->user()->zona;
             $cobertura = DB::table('cobertura')
@@ -105,6 +112,11 @@ Route::middleware([
             $query2->orderBy('fecha', 'ASC');
             $query2->orderBy('ciudad', 'ASC');
             $print = $query2->get();
+
+            $ciudad = DB::table('zona_ciudad')
+            ->select('ciudad')
+            ->groupBy('ciudad')
+            ->orderby('ciudad', 'ASC')->get();
         }
 
         $chofer = DB::table('choferes')
@@ -118,7 +130,7 @@ Route::middleware([
         $fecha = date('Y-m-d');
         
 
-        return view('back.agendamiento.vistaAgendamientos', compact('agendamiento', 'chofer', 'user', 'print', 'zona', 'fecha'));
+        return view('back.agendamiento.vistaAgendamientos', compact('agendamiento', 'chofer', 'user', 'print', 'zona', 'fecha', 'ciudad'));
     })->name('dashboard');
 });
 
@@ -133,8 +145,9 @@ Route::group(['middleware' => ['auth']], function () {
     Route::post('editarAgencias', [BackController::class, 'editarAgencias'])->name('back.editarAgencias');
 
     Route::post('eliminarAgencia', [BackController::class, 'eliminarAgencia'])->name('back.eliminarAgencia');
+ 
 
-
+    // AGENDAMIENTO
     Route::get('agendamientos', [BackController::class, 'vistaAgendamientos'])->name('back.agendamientos');
 
     Route::get('buscarAgendamientos', [BackController::class, 'buscarAgendamientos'])->name('back.buscarAgendamientos');
@@ -163,8 +176,30 @@ Route::group(['middleware' => ['auth']], function () {
 
     Route::post('asignarPersonal', [BackController::class, 'asignarPersonal'])->name('back.asignarPersonal');
 
+    Route::get('buscarZonaSelect', [BackController::class, 'buscarZonaSelect'])->name('back.buscarZonaSelect');
 
+    Route::get('buscarAgendamientoPorZona', [BackController::class, 'buscarAgendamientoPorZona'])->name('back.buscarAgendamientoPorZona');
+
+
+
+    // ZONA PARA AGENDAMIENTO
+    Route::get('zonaAgendamiento', [BackController::class, 'zonaAgendamiento'])->name('back.zonaAgendamiento');
+
+    Route::post('agregarZonaCiudad', [BackController::class, 'agregarZonaCiudad'])->name('back.agregarZonaCiudad');
+
+    Route::post('editarZonaCiudad', [BackController::class, 'editarZonaCiudad'])->name('back.editarZonaCiudad');
+
+    Route::post('eliminarZonaCiudad', [BackController::class, 'eliminarZonaCiudad'])->name('back.eliminarZonaCiudad');
     
+    Route::post('agregarZona', [BackController::class, 'agregarZona'])->name('back.agregarZona');
+
+    Route::post('eliminarLocalidad', [BackController::class, 'eliminarLocalidad'])->name('back.eliminarLocalidad');
+
+    Route::get('enviarParaEditarLocalidad', [BackController::class, 'enviarParaEditarLocalidad'])->name('back.enviarParaEditarLocalidad');
+
+    Route::post('editarLocalidad', [BackController::class, 'editarLocalidad'])->name('back.editarLocalidad');
+    
+
     Route::get('usuario', [BackController::class, 'vistaUsuario'])->name('back.usuario');
 
     Route::post('agregarUsuario', [BackController::class, 'agregarUsuario'])->name('back.agregarUsuario');

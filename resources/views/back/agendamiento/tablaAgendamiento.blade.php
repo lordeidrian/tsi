@@ -11,7 +11,7 @@
             <th class="w-auto">VOL.</th>
             <th class="w-auto">DETALLE</th>
             <th style="width: 200px;">ENVIAR A ENCARGADO</th>
-            <th style="width: 100px;">ACCIÓN</th>
+            <th style="width: 120px;">ACCIÓN</th>
         </tr>
     </thead>
     <tbody>

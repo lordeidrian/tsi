@@ -43,15 +43,20 @@
                                     <div class="col-lg-3">
                                         @if(auth()->user()->perfil == 'SUPERADMIN')
                                             <div class="form-floating">
-                                                <select class="form-control" onchange="buscar()" id="buscadorZona" style="border-radius: 0;">
-                                                        <option value="ver todo">VER TODO</option>
+                                                {{-- <select class="form-control" onchange="buscar()" id="buscadorZona" style="border-radius: 0;"> --}}
+                                                <select class="form-control" onchange="buscarZona()" id="buscadorZona" style="border-radius: 0;">
+                                                    <option value="" selected disabled>Seleccione ..</option>
+                                                        {{-- <option value="ver todo">VER TODO</option>
                                                         <option value="Asunción">Asunción</option>
-                                                        <option value="Ciudad del Este">Ciudad del este</option>
+                                                        <option value="Ciudad del Este">Ciudad del este</option> --}}
+                                                        @foreach($ciudad as $c)
+                                                            <option value="{{ $c->ciudad }}">{{ $c->ciudad }}</option>
+                                                        @endforeach
                                                     {{-- @foreach($user as $u)
                                                         <option value="{{ $u->zona }}">{{ mb_strtoupper($u->zona) }}</option>
                                                     @endforeach --}}
                                                 </select>
-                                                <label for="buscador">ZONA</label>
+                                                <label for="buscador">CIUDAD</label>
                                             </div>
                                         @else   
                                             <div class="form-floating">
@@ -63,7 +68,16 @@
 
                                     <div class="col-lg-3">
                                         <div class="form-floating">
-                                            <input type="date" class="form-control border" value="{{ date('Y-m-d') }}" id="desde" onchange="buscar()" placeholder="BUSCAR">
+                                            <select name="" id="localidad" onchange="buscarAgendamientoPorZona()" class="form-control">
+
+                                            </select>
+                                            <label for="">ZONA</label>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-3">
+                                        <div class="form-floating">
+                                            <input type="date" class="form-control border" value="{{ date('Y-m-d') }}" onchange="buscarAgendamientoPorZona()" id="desde" placeholder="BUSCAR">
                                             <label for="buscador">FECHA</label>
                                         </div>
                                     </div>
@@ -75,12 +89,12 @@
                                         </div>
                                     </div> --}}
 
-                                    <div class="col-lg-3">
+                                    {{-- <div class="col-lg-3">
                                         <div class="form-floating">
                                             <input type="text" class="form-control border" id="buscador" onkeyup="buscar()">
                                             <label for="buscador">BUSCAR</label>
                                         </div>
-                                    </div>
+                                    </div> --}}
                                     <div class="col-lg-3 mt-lg-0 mt-3">
                                         <button class="btn btn-dark h-100" onclick="agregarAgendamientoModal()" data-bs-toggle="modal" data-bs-target="#modalAgregarAgendamiento" style="float: right; font-size: 12px; border-radius: 0; margin-right: 5px;">+ AGREGAR</button>
                                         <button class="btn btn-secondary h-100" data-bs-toggle="modal" data-bs-target="#modalChoferes" style="font-size: 12px; float: right; border-radius: 0; margin-right: 5px;">+ CHOFER</button>
@@ -360,8 +374,41 @@
     </div>
 
 
+
     <script src="{{ asset('js/jquery.js') }}"></script>
     <script>
+        function buscarAgendamientoPorZona() {
+            var localidad = $('#localidad').val(); 
+            var desde = $('#desde').val();
+
+            $.ajax({
+                type: "GET", 
+                data: {localidad: localidad, desde: desde}, 
+                url: "{{ route('back.buscarAgendamientoPorZona') }}", 
+                success: function(data) {
+                    $('.tabla_agendamiento').empty().html(data);
+                }
+            })
+
+        }
+
+        function buscarZona() {
+            var ciudad = $('#buscadorZona').val();
+            $.ajax({
+                type: "GET", 
+                data: {ciudad: ciudad}, 
+                url: "{{ route('back.buscarZonaSelect') }}",
+                success: function(data) {
+                    var zona = '';
+                    zona += '<option selected disabled>Seleccione ..</option>';
+                    for(var i = 0; i < data.ciudad.length; i++) {
+                        zona += '<option value="'+data.ciudad[i].id+'">'+data.ciudad[i].nombre+'</option>';
+                    }
+                    $('#localidad').empty().append(zona);
+                } 
+            })
+        }
+
         function reload() {
             location.reload();
         }

@@ -157,7 +157,30 @@ class PageController extends Controller
     public function vistaAgendamiento(Request $request) 
     {
         $titulo = 'AGENDAMIENTO DE CLIENTES';
-        return view('front.agendamiento.vistaAgendamiento', compact('titulo'));
+
+        $ciudad = DB::table('zona_ciudad')
+        ->select('ciudad')
+        ->groupBy('ciudad')
+        ->orderby('ciudad', 'ASC')->get();
+
+        return view('front.agendamiento.vistaAgendamiento', compact('titulo', 'ciudad'));
+    }
+
+    public function buscarCiudadAgendamiento(Request $request) 
+    {
+        $localidad = DB::table('zona_localidad')
+        ->join('zona_ciudad', 'zona_ciudad.id', 'zona_localidad.id_zona_ciudad')
+        ->select('zona_localidad.id', 
+                'zona_localidad.id_zona_ciudad', 
+                'zona_localidad.localidad', 
+                'zona_ciudad.nombre', 
+                'zona_ciudad.ciudad')
+        ->where('zona_ciudad.ciudad', '=', $request->ciudad)
+        ->orderBy('zona_localidad.localidad')
+        ->get();
+
+        //dd($localidad);
+        return compact('localidad');
     }
 
     public function agregarAgendamiento(Request $request) 

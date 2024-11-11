@@ -94,7 +94,7 @@
                                 <option value="natalio">Natalio</option>
                                 <option value="nueva esperanza">Nueva Esperanza</option>
                                 <option value="nueva italia">Nueva Italia</option>
-                                <option value="oleary">O’leary</option>
+                                <option value="oleary">O'leary</option>
                                 <option value="paraguari">Paraguarí</option>
                                 <option value="pilar">Pilar</option>
                                 <option value="piribebuy">Piribebuy</option>

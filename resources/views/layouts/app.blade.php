@@ -10,15 +10,24 @@
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
-        <link href="{{asset('bootstrap/css/bootstrap.min.css')}}" rel="stylesheet" />
+        
         <link rel="stylesheet" type="text/css" href="{{ asset('/fontawesome/css/all.min.css') }}">
         <link rel="stylesheet" href="{{ asset('swiper/swiper-bundle.min.css') }}" />
 
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
 
+        <link href="{{asset('bootstrap/css/bootstrap.min.css')}}" rel="stylesheet" />
+        <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/v/dt/dt-1.10.12/datatables.min.css"/>
+
         <!-- Styles -->
         @livewireStyles
+
+        <style>
+            .menu a {
+                text-decoration: none;
+            }
+        </style>
     </head>
     <body class="font-sans antialiased">
         <x-banner />
@@ -48,5 +57,7 @@
         <script src="{{ asset('bootstrap/js/bootstrap.bundle.js') }}"></script>
         <script src="{{ asset('fontawesome/js/all.min.js') }}"></script>
         <script src="{{ asset('swiper/swiper-bundle.min.js') }}"></script>
+        <script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.10.3/jquery-ui.min.js"></script>
+        <script type="text/javascript" src="https://cdn.datatables.net/v/dt/dt-1.10.12/datatables.min.js"></script>
     </body>
 </html>

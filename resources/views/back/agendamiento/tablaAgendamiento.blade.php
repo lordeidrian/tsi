@@ -1,11 +1,21 @@
+<style>
+    .table>thead {
+        vertical-align: middle;
+    }
+</style>
 <table class="table table-hover tabla">
     <thead class="table-dark">
         <tr>
+            <th style="width: 30px;">
+                <div class="form-check" style="display: flex; align-items:center; justify-content: center;">
+                    <input class="form-check-input" type="checkbox" value="" id="check_todos">
+                </div>
+            </th>
             <th style="width: 110px;">SITUACIÓN</th>
             <th style="width: 110px;">FECHA CREADA</th>
             <th style="width: 120px;">FECHA RETIRO</th>
             <th class="w-auto">NOMBRE / EMPRESA</th>
-            <th class="w-auto">REMITENTE</th>
+            <th class="w-auto">DESTINATARIO</th>
             <th style="width: 110px;">TELÉFONO</th>
             <th class="w-auto">DATOS</th>
             <th class="w-auto">VOL.</th>
@@ -15,7 +25,7 @@
         </tr>
     </thead>
     <tbody>
-        @foreach($agendamiento as $ag)
+        @foreach($agendamiento as $index=>$ag)
             @php
                 $fechaCreada = $ag->created_at;
                 $creada = date("d/m/Y H:i:s", strtotime($fechaCreada));
@@ -23,7 +33,21 @@
                 $originalDate = $ag->fecha;
                 $newDate = date("d/m/Y", strtotime($originalDate));
             @endphp
-            <tr>
+            <tr data-id="{{ $ag->id }}" 
+                data-empresa="{{ $ag->nombre }}" 
+                data-destinatario="{{ $ag->remitente }}"
+                data-telefono="{{ $ag->telefono }}"
+                data-ciudad="{{ $ag->ciudad }}"
+                data-barrio="{{ $ag->barrio }}"
+                data-direccion="{{ $ag->direccion }}"
+                data-referencia="{{ $ag->referencia }}"
+                data-lat="{{ $ag->lat }}" 
+                data-lng="{{ $ag->lng }}">
+                <td class="text-center">
+                    <div class="form-check h-100" style="display: flex; align-items:center; justify-content: center;">
+                        <input class="form-check-input" type="checkbox" value="" id="check_asignar_{{ $index }}" style="border: 1px solid #000;">
+                    </div>
+                </td>
                 <td>
                     @if($ag->situacion == 'pendiente') 
                         <span class="badge text-bg-danger p-3">PENDIENTE</span>
@@ -33,7 +57,10 @@
                 </td>
                 <td>{{ $creada }}</td>
                 <td>{{ $newDate }}</td>
-                <td>{{ $ag->nombre }}</td>
+                <td>
+                    <p class="mb-0">ID: {{ $ag->id }}</p>
+                    <p class="mb-0">{{ $ag->nombre }}</p>
+                </td>
                 <td>{{ $ag->remitente }}</td>
                 <td>{{ $ag->telefono }}</td>
                 <td>
@@ -400,8 +427,6 @@
                     <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
                     <td style="border-bottom: 1px solid #a1a1a1; border-right: 1px solid #a1a1a1; padding: 8px;"></td>
                 </tr>
-                
-                
         </tbody>
     </table>
 </div>

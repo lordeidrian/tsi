@@ -27,6 +27,15 @@ class Agendamiento extends Model
         'descripcion',
         'remitente', 
         'situacion',
-        'personal_asignado'
+        'personal_asignado', 
+        'nombre_destinatario',
+        'telefono_detinatario',
+        'documento_detinatario',
+        'ciudad_detinatario',
+        'barrio_detinatario',
+        'direccion_detinatario',
+        'lat_detinatario',
+        'lng_detinatario',
+        'id_user'
     ];
 }

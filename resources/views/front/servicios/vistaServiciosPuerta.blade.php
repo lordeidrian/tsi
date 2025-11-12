@@ -7,7 +7,7 @@
     }
     @media screen and (max-width: 991px) {
         .banner_rutas {
-            height: 90px;
+            height: 65px;
         }
         .banner_rutas {
             text-align: center;

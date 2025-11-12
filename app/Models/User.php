@@ -28,7 +28,10 @@ class User extends Authenticatable
         'email',
         'password',
         'zona', 
-        'perfil'
+        'perfil', 
+        'documento', 
+        'telefono', 
+        'nombre_empresa',
     ];
 
     /**

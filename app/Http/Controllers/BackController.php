@@ -274,6 +274,98 @@ class BackController extends Controller
         $chofer->save();
     }
 
+    public function asignarChoferesDesdeBtn(Request $request) 
+    {
+        $choferes = DB::table('choferes')
+        ->where('id', '=', $request->chofer)
+        ->first();
+
+        return compact('choferes');
+    }
+
+    public function marcarEnviadosChoferWs(\Illuminate\Http\Request $request)
+    {
+        // 1) Entradas
+        $ciudad = $request->input('ciudad'); // (si no usás, podés eliminarlo)
+        $zonaId = $request->input('zona');
+        $fecha  = $request->input('fecha');  // <-- usá 'fecha' (estás enviando eso desde JS)
+
+        $items = $request->input('seleccionados', []);
+        if (empty($items) || !is_array($items)) {
+            return response()->json(['ok' => false, 'msg' => 'Sin seleccionados'], 422);
+        }
+
+        $choferId = $request->input('chofer');
+        $chofer   = DB::table('choferes')->where('id', $choferId)->first();
+
+        // 2) Update masivo
+        foreach ($items as $r) {
+            $id = $r['id'] ?? null;
+            if (!$id) continue;
+
+            \App\Models\Agendamiento::whereKey($id)->update([
+                'personal_asignado' => $chofer->nombre ?? null,
+                'situacion'         => 'enviado',
+                'updated_at'        => now(),
+            ]);
+        }
+
+        // 3) Filtros para reconstruir la tabla
+        $zonaSeleccionada = DB::table('zona_ciudad')->where('id', $zonaId)->first();
+        $zonaNombre = $zonaSeleccionada->nombre ?? '';
+
+        $localidad = DB::table('zona_localidad')
+            ->where('id_zona_ciudad', '=', $zonaId)
+            ->pluck('localidad'); // nos quedamos solo con los nombres
+
+        // 4) Query principal (tabla paginada)
+        $agendamiento = DB::table('agendamiento')
+            ->when($localidad->isNotEmpty(), function ($q) use ($localidad) {
+                $q->where(function ($sub) use ($localidad) {
+                    foreach ($localidad as $loc) {
+                        $sub->orWhere('barrio', '=', $loc);
+                    }
+                });
+            })
+            ->when($fecha, function ($q) use ($fecha) {
+                $q->where('fecha', '=', $fecha);
+            })
+            ->orderBy('fecha', 'ASC')
+            ->orderBy('ciudad', 'ASC')
+            ->paginate(10);
+
+        // 5) Query para "print" (sin paginación)
+        $print = DB::table('agendamiento')
+            ->when($localidad->isNotEmpty(), function ($q) use ($localidad) {
+                $q->where(function ($sub) use ($localidad) {
+                    foreach ($localidad as $loc) {
+                        $sub->orWhere('barrio', '=', $loc);
+                    }
+                });
+            })
+            ->when($fecha, function ($q) use ($fecha) {
+                $q->where('fecha', '=', $fecha);
+            })
+            ->orderBy('fecha', 'ASC')
+            ->orderBy('ciudad', 'ASC')
+            ->get();
+
+        // 6) Devolver el parcial renderizado dentro de JSON
+        $html = view('back.agendamiento.tablaAgendamiento', [
+            'agendamiento' => $agendamiento,
+            'print'        => $print,
+            'zona'         => $zonaNombre,
+            'fecha'        => $fecha,
+            // 'ciudad'     => $ciudad, // si el parcial lo necesita, pasalo
+        ])->render();
+
+        return response()->json([
+            'ok'   => true,
+            'html' => $html,
+        ]);
+    }
+
+
     public function modificarChoferes(Request $request) 
     {
         //dd($request->toarray());

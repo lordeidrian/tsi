@@ -2,6 +2,16 @@
 @section('content')
 
 <style>
+    .banner_texto {
+        margin-top: -50px;
+    }
+    .contanedor_banner {
+        background-size: cover; 
+        background-position: bottom center; 
+        height: 700px; 
+        display: flex; 
+        align-items: center;
+    }
     @media screen and (max-width: 991px) {
         .banner_texto {
             background: rgba(255,255,255,0.7);
@@ -9,42 +19,86 @@
             border-radius: 15px;
             margin-top: 70px;
         }
+        .contanedor_banner { 
+            height: auto;
+            padding-top: 10px; 
+            padding-bottom: 15px;
+        }
     }
 </style>
 
 <div class="col-12">
     <div id="carouselExample" class="carousel slide">
         <div class="carousel-inner">
-            <div class="carousel-item active banner_principal" style="background-image: url('{{ asset('img/bg/bg5.jpeg') }}'); background-size: cover; background-position: center; height: 700px; display: flex; align-items: center;">
-                <div class="col-12">
-                    <div class="container">
-                        <div class="col-lg-4 banner_texto">
-                            <div class="row">
-                                <div class="col-12">
-                                    <!--<h1 class="text-daek">TRANSPORTADORA</h1>-->
-                                    <!--<h1 class="titulo_banner">SAN IGNACIO</h1>-->
-                                    <h4 class="text-daek">
-                                        <strong>TRANSPORTANDO EL PROGRESO DEL PAÍS</strong>    
-                                    </h1>
-                                    <h5 class="text-dark" style="text-align: justify;">
-                                        Contamos con servicios de envíos y entrega en toda la región este, 
-                                        noreste y sur este, con atención personalizada para 
-                                        responder a clientes en más de 200 destinos en la región oriental y 
-                                        reembarques a todo el territorio nacional.
-                                    </h5>
-                                    <a href="{{ url('nosotros') }}" class="btn btn_principal">
-                                        CONÓZCANOS
-                                    </a>
+            <div class="carousel-item active banner_principal">
+                <div class="col-12 contanedor_banner" style="background-image: url('{{ asset('img/bg/bg5.jpeg') }}');">
+                    <div class="col-12">
+                        <div class="container">
+                            <div class="col-lg-4 banner_texto">
+                                <div class="row">
+                                    <div class="col-12">
+                                        <!--<h1 class="text-daek">TRANSPORTADORA</h1>-->
+                                        <!--<h1 class="titulo_banner">SAN IGNACIO</h1>-->
+                                        
+                                        <div class="col-12 mb-3">
+                                            <img src="{{ asset('img/iconos/subtitulo_truck.svg') }}" style="width: 200px;" alt="">
+                                        </div>
+                                        <h1 class="text-dark">
+                                            <strong>Transportando el progreso del país</strong> 
+                                        </h1>
+                                        {{-- <div class="mb-3 mt-3" style="width: 50px; border-top: 6px solid #F4811F;"></div> --}}
+                                        <p class="text-dark mb-4" style="font-weight: 500;">
+                                            Contamos con servicios de envíos y entrega en toda la región este, 
+                                            noreste y sur este, con atención personalizada para 
+                                            responder a clientes en más de 200 destinos en la región oriental y 
+                                            reembarques a todo el territorio nacional.
+                                        </p>
+                                        <a href="{{ url('nosotros') }}" class="btn btn_principal">
+                                            CONÓZCANOS <i class="fa-solid fa-arrow-right-long" style="margin-left: 10px;"></i>
+                                        </a>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-            {{-- <div class="carousel-item">
-                <img src="{{ asset('img/bg/bg1.jpeg') }}" class="d-block w-100" alt="...">
+            <div class="carousel-item banner_principal">
+                <div class="col-12" style="background-image: url('{{ asset('img/bg/bg2.jpeg') }}'); background-size: cover; background-position: bottom center; height: 700px; display: flex; align-items: center;">
+                    <div class="col-12">
+                        <div class="container">
+                            <div class="col-lg-4 banner_texto">
+                                <div class="row">
+                                    <div class="col-12">
+                                        <!--<h1 class="text-daek">TRANSPORTADORA</h1>-->
+                                        <!--<h1 class="titulo_banner">SAN IGNACIO</h1>-->
+                                        
+                                        <div class="col-12 mb-3">
+                                            <img src="{{ asset('img/iconos/subtitulo_truck.svg') }}" style="width: 200px;" alt="">
+                                        </div>
+                                        <h2 class="text-dark">
+                                            <strong>TRANSPORTANDO EL PROGRESO DEL PAÍS</strong> 
+                                        </h2>
+                                        {{-- <div class="mb-3 mt-3" style="width: 50px; border-top: 6px solid #F4811F;"></div> --}}
+                                        <p class="text-dark mb-4" style="font-weight: 500;">
+                                            Contamos con servicios de envíos y entrega en toda la región este, 
+                                            noreste y sur este, con atención personalizada para 
+                                            responder a clientes en más de 200 destinos en la región oriental y 
+                                            reembarques a todo el territorio nacional.
+                                        </p>
+                                        <a href="{{ url('nosotros') }}" class="btn btn_principal">
+                                            CONÓZCANOS <i class="fa-solid fa-arrow-right-long" style="margin-left: 10px;"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="carousel-item">
+            
+
+            {{-- <div class="carousel-item">
                 <img src="{{ asset('img/bg/bg1.jpeg') }}" class="d-block w-100" alt="...">
             </div> --}}
         </div>
@@ -59,12 +113,44 @@
     </div>
 </div>
 
-<div class="col-12 pt-5 pb-5 bg-dark">
+<div class="col-12 pb-lg-0 pb-5" style="background: #212529;">
     <div class="container">
-        <div class="col-12 text-center">
-            <h5 style="color: #F4811F;">REALICE SU AGENDAMIENTO</h5>
-            <p class="text-white">Ahora puedes realizar tu agendamiento directamente desde nuestra web sin necesidad de moverte.<br>Solo sigue unos simples pasos en nuestro formulário, y nosotros nos encargaremos del resto.</p>
-            <a href="{{ url('agendamiento') }}" class="btn btn_principal">Agendar</a>
+        <div class="col-12">
+            <div class="row g-3">
+                <div class="col-lg-9">
+                    <div class="col-12 pt-5 pb-lg-5 pb-0">
+                        <h3 style="color: #F4811F;">Realice su agendamiento</h3>
+                        <p class="text-white">
+                            Ahora puedes realizar tu agendamiento directamente desde nuestra web sin necesidad de moverte.
+                            <br>Solo sigue unos simples pasos en nuestro formulário, y nosotros nos encargaremos del resto.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <div class="col-12 h-100">
+                        <a href="{{ url('agendamiento') }}" class="btn btn_principal w-100 h-100 p-2" style="border-radius: 0;">
+                            <div class="col-12 h-100 p-4" style="display: flex; align-items: center;">
+                                <div class="col-12">
+                                    <table class="w-100">
+                                        <tr>
+                                            <td style="width: 50px;">
+                                                <img src="{{ asset('img/iconos/truck.svg') }}" class="w-100" alt="">
+                                            </td>
+                                            <td style="padding-left: 20px;">
+                                                <h5 class="mb-0 text-start">Agendá</h5>
+                                                <p class="mb-0 text-white text-start">desde donde estes y nosotros nos encargamos</p>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                    <p class="mb-0 text-end text-white mt-3">
+                                        Click para agendar <i class="fa-solid fa-arrow-right-long" style="font-size: 13px; margin-left: 8px;"></i>
+                                    </p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </div>

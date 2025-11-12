@@ -28,33 +28,25 @@
     </style>
 
     <div class="col-12 mt-3">
-        <div class="max-w-12xl mx-auto sm:px-6 lg:px-5">
+        <div class="container-fluid">
             <div class="dark:bg-gray-400 overflow-hidden">
                 <div class="col-12">
                     <div class="col 12">
                         <div class="row">
 
-                            <div class="col-12 mb-3 p-3 pt-0 pb-0">
+                            <div class="col-12 mb-3">
                                 <div class="col-lg-12 mb-3 text-center">
                                     <h4>AGENDAMIENTOS PARA RETIRO DE ENCOMIENDAS</h4>
                                 </div>
-                                <div class="row">
-                                    
-                                    <div class="col-lg-3">
+                                <div class="row g-3">
+                                    <div class="col-lg-2 col-6">
                                         @if(auth()->user()->perfil == 'SUPERADMIN')
                                             <div class="form-floating">
-                                                {{-- <select class="form-control" onchange="buscar()" id="buscadorZona" style="border-radius: 0;"> --}}
                                                 <select class="form-control" onchange="buscarZona()" id="buscadorZona" style="border-radius: 0;">
                                                     <option value="" selected disabled>Seleccione ..</option>
-                                                        {{-- <option value="ver todo">VER TODO</option>
-                                                        <option value="Asunción">Asunción</option>
-                                                        <option value="Ciudad del Este">Ciudad del este</option> --}}
                                                         @foreach($ciudad as $c)
                                                             <option value="{{ $c->ciudad }}">{{ $c->ciudad }}</option>
                                                         @endforeach
-                                                    {{-- @foreach($user as $u)
-                                                        <option value="{{ $u->zona }}">{{ mb_strtoupper($u->zona) }}</option>
-                                                    @endforeach --}}
                                                 </select>
                                                 <label for="buscador">CIUDAD</label>
                                             </div>
@@ -66,7 +58,7 @@
                                         @endif
                                     </div>
 
-                                    <div class="col-lg-3">
+                                    <div class="col-lg-2 col-6">
                                         <div class="form-floating">
                                             <select name="" id="localidad" onchange="buscarAgendamientoPorZona()" class="form-control">
 
@@ -75,37 +67,46 @@
                                         </div>
                                     </div>
 
-                                    <div class="col-lg-3">
+                                    <div class="col-lg-2">
                                         <div class="form-floating">
                                             <input type="date" class="form-control border" value="{{ date('Y-m-d') }}" onchange="buscarAgendamientoPorZona()" id="desde" placeholder="BUSCAR">
                                             <label for="buscador">FECHA</label>
                                         </div>
                                     </div>
-
-                                    {{-- <div class="col-lg-2 col-6">
-                                        <div class="form-floating">
-                                            <input type="date" class="form-control border" id="hasta" onchange="buscar()" placeholder="BUSCAR">
-                                            <label for="buscador">HASTA</label>
+                                    {{-- <div class="col-lg-2">
+                                        <div class="row g-3">
+                                            <div class="col-lg-10 col-8">
+                                                <div class="form-floating">
+                                                    <select name="choferes_select" id="choferes_select" class="form-control">
+                                                        <option value="" selected disabled>Seleccione ..</option>
+                                                        @foreach($chofer as $ch)
+                                                            <option value="{{ $ch->id }}">{{ $ch->nombre }}</option>
+                                                        @endforeach
+                                                    </select>
+                                                    <label for="">CHOFERES</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-2 col-4">
+                                                <button onclick="asignarChoferesDesdeBtn()" class="btn btn-secondary h-100" style="font-size: 12px;border-radius: 0; margin-right: 5px;">
+                                                    ASIGNAR
+                                                </button>
+                                            </div>
                                         </div>
                                     </div> --}}
-
-                                    {{-- <div class="col-lg-3">
-                                        <div class="form-floating">
-                                            <input type="text" class="form-control border" id="buscador" onkeyup="buscar()">
-                                            <label for="buscador">BUSCAR</label>
-                                        </div>
-                                    </div> --}}
-                                    <div class="col-lg-3 mt-lg-0 mt-3">
-                                        <button class="btn btn-dark h-100" onclick="agregarAgendamientoModal()" data-bs-toggle="modal" data-bs-target="#modalAgregarAgendamiento" style="float: right; font-size: 12px; border-radius: 0; margin-right: 5px;">+ AGREGAR</button>
-                                        <button class="btn btn-secondary h-100" data-bs-toggle="modal" data-bs-target="#modalChoferes" style="font-size: 12px; float: right; border-radius: 0; margin-right: 5px;">+ CHOFER</button>
-                                        <button class="btn btn-success h-100" data-bs-toggle="modal" data-bs-target="#modalImprimir" style="font-size: 12px; float: right; border-radius: 0; margin-right: 5px;"><i class="fa-solid fa-print"></i> IMPRIMIR</button>
+                                    <div class="col-lg-6 mt-lg-0 pt-lg-3 pt-0 text-right">
+                                        <button data-bs-toggle="modal" data-bs-target="#modalEnviarChofer" class="btn btn-warning h-100" style="font-size: 12px; border-radius: 0;">
+                                            ENVIAR A CHOFER (MASIVO)
+                                        </button>
+                                        <button class="btn btn-success h-100" data-bs-toggle="modal" data-bs-target="#modalImprimir" style="padding-left: 25px; padding-right: 25px; font-size: 12px; border-radius: 0;"><i class="fa-solid fa-print"></i></button>
+                                        <button class="btn btn-secondary h-100" data-bs-toggle="modal" data-bs-target="#modalChoferes" style="font-size: 12px; border-radius: 0;">+ CHOFER</button>
+                                        <button class="btn btn-dark h-100" onclick="agregarAgendamientoModal()" data-bs-toggle="modal" data-bs-target="#modalAgregarAgendamiento" style="font-size: 12px; border-radius: 0;">+ AGREGAR</button>
                                     </div>
                                 </div>
                                 
                             </div>
 
                             <div class="col-12">
-                                <div class="col-12 p-3 bg-white">
+                                <div class="col-12 p-0 bg-white">
                                     <div class="col-12 tabla_agendamiento">
                                         @include('back.agendamiento.tablaAgendamiento')
                                     </div> 
@@ -116,6 +117,42 @@
                     </div>
                 </div>
             </div> 
+        </div>
+    </div>
+
+    {{-- MODAL ASIGNAR CHOFER PARA WHATSAPP --}}
+    <div class="modal fade" id="modalEnviarChofer" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <p class="mb-0">ASIGNAR CHOFER</p>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="col-12">
+                        <div class="col-12">
+                            <div class="form-floating">
+                                <select name="chofer" id="chofer_asignado_ws" class="form-control" style="border-radius: 0;">
+                                    <option value="" selected disabled>Seleccione ..</option>
+                                    @foreach($chofer as $ch)
+                                        <option value="{{ $ch->id }}">{{ $ch->nombre }}</option>
+                                    @endforeach
+                                </select>
+                                <label for="">PERSONAL CHOFER</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">CERRAR</button>
+                    <a href="#" target="_blank"
+                    onclick="asignarChoferesDesdeBtn(event)"
+                    id="enviarWsChofer"
+                    class="btn btn-dark">
+                        ENVIAR AL ENCARGADO
+                    </a>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -154,7 +191,6 @@
             </div>
         </div>
     </div>
-
 
     <!-- Modal AGREGAR AGENDAMIENTO -->
     <div class="modal fade" id="modalAgregarAgendamiento" data-bs-backdrop="static" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
@@ -377,6 +413,184 @@
 
     <script src="{{ asset('js/jquery.js') }}"></script>
     <script>
+        async function asignarChoferesDesdeBtn(e) {
+            e.preventDefault();
+
+            var ciudad = $('#buscadorZona').val(); 
+            var zona = $('#localidad').val();
+            var fecha = $('#desde').val();
+
+            const $btn = $('#enviarWsChofer').prop('disabled', true).addClass('disabled');
+
+            const chofer = $('#chofer_asignado_ws').val();
+            if (!chofer) {
+                alert('Seleccioná un chofer.');
+                $btn.prop('disabled', false).removeClass('disabled');
+                return;
+            }
+
+            // 1) GET: número del chofer
+            let dataChofer;
+            try {
+                dataChofer = await $.ajax({
+                    type: "GET",
+                    url: "{{ route('back.asignarChoferesDesdeBtn') }}",
+                    data: { chofer }
+                });
+            } catch {
+                alert('No pude obtener el número del chofer.');
+                $btn.prop('disabled', false).removeClass('disabled');
+                return;
+            }
+
+            let chofer_numero = (dataChofer?.choferes?.telefono || dataChofer?.chofer?.telefono || dataChofer?.telefono || '').toString();
+            chofer_numero = chofer_numero.replace(/\D/g, '');
+            if (/^0?9\d{7,8}$/.test(chofer_numero)) chofer_numero = '595' + chofer_numero.replace(/^0/, '');
+            if (!/^\d{10,12}$/.test(chofer_numero)) {
+                alert('Número del chofer inválido: ' + chofer_numero);
+                $btn.prop('disabled', false).removeClass('disabled');
+                return;
+            }
+
+            // 2) Recolectar seleccionados
+            const seleccionados = [];
+            document.querySelectorAll('table tbody tr').forEach(tr => {
+                const checkbox = tr.querySelector('input[type="checkbox"]');
+                if (checkbox && checkbox.checked) {
+                    const id = tr.getAttribute('data-id');
+                    if (!id) return;
+                    seleccionados.push({
+                        id,
+                        empresa:      tr.getAttribute('data-empresa')      || '',
+                        destinatario: tr.getAttribute('data-destinatario') || '',
+                        telefono:     tr.getAttribute('data-telefono')     || '',
+                        ciudad:       tr.getAttribute('data-ciudad')       || '',
+                        barrio:       tr.getAttribute('data-barrio')       || '',
+                        direccion:    tr.getAttribute('data-direccion')    || '',
+                        referencia:   tr.getAttribute('data-referencia')   || '',
+                        lat:          tr.getAttribute('data-lat')          || '',
+                        lng:          tr.getAttribute('data-lng')          || ''
+                    });
+                }
+            });
+
+            if (seleccionados.length === 0) {
+                alert("No seleccionaste ningún registro.");
+                $btn.prop('disabled', false).removeClass('disabled');
+                return;
+            }
+
+            // 3) POST: enviar seleccionados al backend para actualizar 'situacion'
+            try {
+                const resp = await $.ajax({
+                    type: "POST",
+                    url: "{{ route('back.marcarEnviados') }}",
+                    contentType: "application/json; charset=utf-8",
+                    data: JSON.stringify({ ciudad, zona, fecha, chofer, seleccionados }),
+                    headers: {
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                    }
+                });
+
+                if (resp?.ok && resp?.html) {
+                    $('.tabla_agendamiento').html(resp.html);
+                    // si tenés alguna función para re-sincronizar el master checkbox:
+                    if (typeof syncMasterState === 'function') syncMasterState();
+                }
+            } catch (xhr) {
+                console.error(xhr?.responseText || xhr);
+                alert('No pude actualizar la situación en el servidor.');
+                $btn.prop('disabled', false).removeClass('disabled');
+                return;
+            }
+
+            // 4) Armar el mensaje para WhatsApp
+            let datos = '';
+            for (const s of seleccionados) {
+                const enlaceMapa = 'https://maps.google.com/maps?q=' + s.lat + ',' + s.lng;
+                datos +=
+                    'Empresa: '      + s.empresa      + '\n' +
+                    'Destinatario: ' + s.destinatario + '\n' +
+                    'Telefono: '     + s.telefono     + '\n' +
+                    'Ciudad: '       + s.ciudad       + '\n' +
+                    'Barrio: '       + s.barrio       + '\n' +
+                    'Direccion: '    + s.direccion    + '\n' +
+                    'Referencia: '   + s.referencia   + '\n' +
+                    'Mapa: '         + enlaceMapa     + '\n\n';
+            }
+
+            const api = 'https://api.whatsapp.com/send?phone=' + chofer_numero + '&text=' + encodeURIComponent(datos);
+            $('#enviarWsChofer').attr('href', api);
+            window.open(api, '_blank');
+
+            $btn.prop('disabled', false).removeClass('disabled');
+        }
+
+
+
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const selectorFila = 'input[type="checkbox"][id^="check_asignar_"]';
+            const selectorMaster = '#check_todos';
+
+            // Helper: devuelve el checkbox master si existe
+            const getMaster = () => document.querySelector(selectorMaster);
+
+            // Helper: devuelve SIEMPRE la lista actual (no estática) de checkboxes de fila
+            const getRows = () => Array.from(document.querySelectorAll(selectorFila));
+
+            // Actualiza estado del master en base a los checkboxes de fila
+            function syncMasterState() {
+                const master = getMaster();
+                if (!master) return;
+
+                const rows = getRows();
+                if (rows.length === 0) {
+                    master.checked = false;
+                    master.indeterminate = false;
+                    return;
+                }
+
+                const checkedCount = rows.filter(c => c.checked).length;
+                master.checked = checkedCount === rows.length;
+                master.indeterminate = checkedCount > 0 && checkedCount < rows.length;
+            }
+
+            // Delegación: cualquier cambio en el documento
+            document.addEventListener('change', function (e) {
+                const target = e.target;
+
+                // 1) Clic en el master -> marcar/desmarcar todos los de fila
+                if (target.matches(selectorMaster)) {
+                    const rows = getRows();
+                    rows.forEach(chk => { chk.checked = target.checked; });
+                    // asegurar consistencia visual
+                    syncMasterState();
+                    return;
+                }
+
+                // 2) Clic en cualquier checkbox de fila -> sincroniza el master
+                if (target.matches(selectorFila)) {
+                    syncMasterState();
+                    return;
+                }
+            });
+
+            // Primer sync al cargar
+            syncMasterState();
+
+            // Si usás Livewire (re-renderiza la tabla), esto re-sincroniza después de cada actualización.
+            // No rompe si no usás Livewire.
+            document.addEventListener('livewire:load', () => {
+                // Livewire v2:
+                if (window.Livewire && typeof window.Livewire.hook === 'function') {
+                    window.Livewire.hook('message.processed', syncMasterState);
+                }
+                // Livewire v3 (navegación):
+                document.addEventListener('livewire:navigated', syncMasterState);
+            });
+        });
+
         function buscarAgendamientoPorZona() {
             var localidad = $('#localidad').val(); 
             var desde = $('#desde').val();

@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>TSI::{{ $titulo }}</title>
+        <title>TSI::{{ $titulo ?? '' }}</title>
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,6 +24,8 @@
             }
             .btn {
                 padding: 10px 20px;
+                border-radius: 50px;
+                font-size: 13px;
             }
             .btn_principal {
                 background: #F4811F;
@@ -68,12 +70,18 @@
                 font-weight: bold !important;
             }
             .navbar ul li {
-                padding: 10px 15px;
+                padding: 10px 5px 10px 0;
+            }
+            .navbar ul li:first-child {
+                padding: 10px 5px 10px 10px;
             }
             .navbar ul li a{
-                color: #fff;
+                color: #000;
                 font-weight: 600;
-                font-size: 13px;
+                font-size: 12px;
+            }
+            .navbar ul li a:hover{
+                color: #be5d09;
             }
             .navbar-nav .nav-link.active, .navbar-nav .nav-link.show {
                 color: #F4811F;
@@ -104,10 +112,9 @@
                 position: fixed; 
                 top: 0; 
                 left: 0; 
-                background: #fff;
+                background: #212529;
                 z-index: 10000001;
                 display: none;
-                border-bottom: 1px solid #e5e5e5;
             }
             .logo_img {
                 width: 140px;
@@ -117,6 +124,24 @@
             }
             .footer a:hover {
                 color: #c75e02;
+            }
+            .apple-glossy {
+                background: rgba(255, 255, 255, 0.5);
+                backdrop-filter: blur(3px);
+                -webkit-backdrop-filter: blur(3px);
+            }
+            .menu_res_desk ul li a {
+                font-size: 13px;
+                color: #fff;
+            }
+            .menu_res_desk ul li a:hover {
+                font-size: 13px;
+                color: #c75e02;
+            }
+            @media screen and (max-width: 1199px) {
+                .logo_img {
+                    width:100px;
+                }
             }
             @media screen and (max-width: 991px) {
                 .menu_responsive {
@@ -129,21 +154,24 @@
                     width: 100%;
                 }
                 .logo_img {
-                    width: 100px;
+                    width: 60px;
                 }
                 .titulo_banner {
                     color: #F4811F;
                     font-size: 40px;
                     font-weight: bold;
                 }
+                .navbar ul li:first-child {
+                    padding: 10px 5px 10px 0px;
+                }
             }
         </style>
 
-        <div class="col-12 preloader" style="height: 100vh; width: 100%; background: #fff; position: fixed; top: 0; left: 0; z-index: 1000000001; display: flex; align-items: center;">
+        {{-- <div class="col-12 preloader" style="height: 100vh; width: 100%; background: #fff; position: fixed; top: 0; left: 0; z-index: 1000000001; display: flex; align-items: center;">
             <div class="col-12 text-center">
                 <img src="{{ asset('img/logo/logo-tsi.svg') }}" class="" style="width: 200px;" alt="">
             </div>
-        </div>
+        </div> --}}
 
         <div class="col-12">
 
@@ -162,8 +190,8 @@
                                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                                 </ul>
 
-                                <ul class="navbar-nav mb-2 mb-lg-0" style="border-radius: 15px; background: rgba(0,0,0,0.7);">
-                                    <li class="nav-item">
+                                <ul class="navbar-nav mb-2 mb-lg-0 apple-glossy" style="border-radius: 50px; padding-left: 7px; padding-right: 7px;">
+                                    <li class="nav-item" id="menu_inicial">
                                         <a class="nav-link {{request()->routeIs('page.principal') ? 'active': ''}}" aria-current="page" href="{{ url('/') }}">INICIO</a>
                                     </li>
                                     <li class="nav-item">
@@ -174,7 +202,17 @@
                                                             {{request()->routeIs('page.vistaServiciosRecepcion') ? 'active': ''}}" href="{{ url('servicios') }}">SERVICIOS</a>
                                     </li>
                                     <li class="nav-item">
-                                        <a class="nav-link {{request()->routeIs('page.vistaRutas') ? 'active': ''}}" href="{{ url('rutas-y-frecuencias') }}">RUTAS Y FRECUENCIAS</a>
+                                        {{-- <a class="nav-link {{request()->routeIs('page.vistaRutas') ? 'active': ''}}" href="{{ url('rutas-y-frecuencias') }}">RUTAS Y FRECUENCIAS</a> --}}
+                                        <div class="dropdown">
+                                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                                AGENCIAS
+                                            </a>
+                                            <ul class="dropdown-menu" style="margin-top: 8px;">
+                                                <li class="p-0"><a class="dropdown-item" href="{{ url('rutas-y-frecuencias') }}"><i class="fa-solid fa-caret-right" style="margin-right: 5px;"></i>RUTAS Y FRECUENCIAS</a></li>
+                                                <li class="p-0"><a class="dropdown-item" href="{{ url('destinos') }}"><i class="fa-solid fa-caret-right" style="margin-right: 5px;"></i>DESTINOS</a></li>
+                                                <li class="p-0"><a class="dropdown-item" href="{{ url('agencias/tarifarios') }}"><i class="fa-solid fa-caret-right" style="margin-right: 5px;"></i>TARIFARIOS DE SERVICIOS</a></li>
+                                            </ul>
+                                        </div>
                                     </li>
                                     <li class="nav-item">
                                         <a class="nav-link {{request()->routeIs('page.vistaContacto') ? 'active': ''}}" href="{{ url('contacto') }}">CONTACTO</a>
@@ -185,9 +223,38 @@
                                     <li class="nav-item">
                                         <a href="https://www.instagram.com/tsi.transportadora/" target="_blank" class="nav-link"><i class="fa-brands fa-instagram"></i></a>
                                     </li> --}}
-                                    <li class="nav-item">
-                                        <a href="{{ url('agendamiento') }}" class="btn btn_principal" style="padding: 6px 10px">AGENDAMIENTO</a>
-                                    </li>
+                                    @guest
+                                        <li class="nav-item">
+                                            <a href="{{ route('login') }}" class="btn btn_principal h-100 text-white" style="padding: 6px 10px 6px 20px; border-radius: 50px 0px 0 50px;">Login</a>
+                                            {{-- <a href="{{ url('agendamiento') }}" class="btn btn-dark h-100 text-white" style="padding: 6px 20px 6px 10px; border-radius: 0px 50px 50px 0; margin-left: -4px;">Registrar</a> --}}
+                                            <a href="{{ route('register') }}" class="btn btn-dark h-100 text-white" style="padding: 6px 20px 6px 10px; border-radius: 0px 50px 50px 0; margin-left: -5px;">Registrar</a>
+                                        </li>
+                                    @endguest
+                                    @auth 
+                                        <li class="nav-item">
+                                            <div class="dropdown">
+                                                <button class="btn btn-dark dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" style="font-size: 13px; padding: 6px 20px;">
+                                                    {{ auth()->user()->name }}
+                                                </button>
+                                                <ul class="dropdown-menu">
+                                                    <li style="padding: 10px 5px 10px 0;">
+                                                        <a class="dropdown-item" href="{{ route('page.vistaPanel') }}">
+                                                            Mi panel
+                                                        </a>
+                                                    </li>
+                                                    <li>
+                                                        <form method="POST" action="{{ route('logout') }}">
+                                                            @csrf
+                                                            <a href="{{ route('logout') }}" class="dropdown-item"
+                                                            onclick="event.preventDefault(); this.closest('form').submit();">
+                                                                {{ __('Log Out') }}
+                                                            </a>
+                                                        </form>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </li>
+                                    @endauth
                                 </ul>
                                 {{-- <form class="d-flex" role="search">
                                     <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
@@ -360,25 +427,27 @@
                 color: #fff;
             }
             @media screen and (max-width: 991px) {
-                .scrolltop {
-                    position: fixed; 
-                    bottom: 80px; 
-                    right: 10px;
-                    background: #F4811F;
-                    color: #fff;
-                    border-radius: 50px;
-                    width: 60px; 
-                    height: 60px;
-                    font-size: 20px;
-                    z-index: 1000001;
-                }
+                    .scrolltop {
+                        position: fixed;
+                        bottom: 65px;
+                        right: 10px;
+                        background: #F4811F;
+                        color: #fff;
+                        border-radius: 50px;
+                        width: 45px;
+                        height: 45px;
+                        font-size: 20px;
+                        z-index: 1000001;
+                        padding: 0;
+                    }
                 .whatsapp {
                     position: fixed; 
                     bottom: 10px; 
                     right: 10px;
                     border-radius: 50px;
-                    width: 60px; 
-                    height: 60px;
+                    width: 45px; 
+                    height: 45px;
+                    padding: 0;
                     font-size: 20px;
                     z-index: 1000001;
                 }

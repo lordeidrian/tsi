@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\BackController;
 
@@ -44,97 +45,81 @@ Route::get('buscarAgencias', [PageController::class, 'buscarAgencias'])->name('p
 
 Route::get('contacto', [PageController::class, 'vistaContacto'])->name('page.vistaContacto');
 
-Route::get('agendamiento', [PageController::class, 'vistaAgendamiento'])->name('page.vistaAgendamiento');
-
-Route::get('buscarCiudadAgendamiento', [PageController::class, 'buscarCiudadAgendamiento'])->name('page.buscarCiudadAgendamiento');
-
-Route::post('agregarAgendamiento', [PageController::class, 'agregarAgendamiento'])->name('page.agregarAgendamiento');
+Route::get('agencias/tarifarios', [PageController::class, 'vistaTarifarios'])->name('page.vistaTarifarios');
 
 Route::middleware([
     'auth:sanctum',
     config('jetstream.auth_session'),
     'verified',
+    'superadmin', // ⬅️ ¡aquí!
 ])->group(function () {
+
     Route::get('/dashboard', function () {
+        // …tu lógica actual del dashboard (solo para SUPERADMIN)…
+        // Todo lo que tenés dentro del if SUPERADMIN podés dejarlo tal cual.
+        // El middleware ya impide que CLIENTE llegue aquí.
 
-        // $ciudad = DB::table('ciudades')
-        // ->orderBy('nombre', 'ASC')
-        // ->get();
+        // Ejemplo rápido (tu código original):
+        $zona = 'TODA LA ZONA';
 
-        // $agencia = DB::table('agencias')
-        // ->orderBy('nombre', 'ASC')
-        // ->get();
-
-        if(auth()->user()->perfil == 'SUPERADMIN') {
-            $zona = 'TODA LA ZONA';
-
-            $agendamiento = DB::table('agendamiento')
-            //->where('situacion', '=', 'pendiente')
-            ->where('fecha', '=', date('Y-m-d'))
+        $agendamiento = DB::table('agendamiento')
+            ->where('fecha', date('Y-m-d'))
             ->orderBy('fecha', 'ASC')
             ->orderBy('ciudad', 'ASC')
             ->paginate(10);
 
-            $print = DB::table('agendamiento')
-            //->where('situacion', '=', 'pendiente')
-            ->where('fecha', '=', date('Y-m-d'))
+        $print = DB::table('agendamiento')
+            ->where('fecha', date('Y-m-d'))
             ->orderBy('fecha', 'ASC')
             ->orderBy('ciudad', 'ASC')
             ->get();
 
-            $ciudad = DB::table('zona_ciudad')
+        $ciudad = DB::table('zona_ciudad')
             ->select('ciudad')
             ->groupBy('ciudad')
-            ->orderby('ciudad', 'ASC')->get();
-
-        } else {
-            $zona = auth()->user()->zona;
-            $cobertura = DB::table('cobertura')
-            ->where('titulo', '=', auth()->user()->zona)
+            ->orderBy('ciudad', 'ASC')
             ->get();
 
-            $query = DB::table('agendamiento');
-            $query->where('fecha', '=', date('Y-m-d'));
-            foreach($cobertura as $co) {
-                $query->orWhere('ciudad', '=', $co->ciudad);
-                //$query->where('situacion', '=', 'pendiente');
-            }
-            $query->orderBy('fecha', 'ASC');
-            $query->orderBy('ciudad', 'ASC');
-            $agendamiento = $query->paginate(10);
+        $chofer = DB::table('choferes')->orderBy('nombre', 'ASC')->get();
+        $user   = DB::table('users')->select('zona')->get();
+        $fecha  = date('Y-m-d');
 
-            $query2 = DB::table('agendamiento');
-            $query2->where('fecha', '=', date('Y-m-d'));
-            foreach($cobertura as $co) {
-                $query2->orWhere('ciudad', '=', $co->ciudad);
-                //$query2->where('situacion', '=', 'pendiente');
-            }
-            $query2->orderBy('fecha', 'ASC');
-            $query2->orderBy('ciudad', 'ASC');
-            $print = $query2->get();
-
-            $ciudad = DB::table('zona_ciudad')
-            ->select('ciudad')
-            ->groupBy('ciudad')
-            ->orderby('ciudad', 'ASC')->get();
-        }
-
-        $chofer = DB::table('choferes')
-        ->orderBy('nombre', 'ASC')
-        ->get();
-
-        $user = DB::table('users')
-        ->select('zona')
-        ->get();
-
-        $fecha = date('Y-m-d');
-        
-
-        return view('back.agendamiento.vistaAgendamientos', compact('agendamiento', 'chofer', 'user', 'print', 'zona', 'fecha', 'ciudad'));
+        return view('back.agendamiento.vistaAgendamientos', compact(
+            'agendamiento','chofer','user','print','zona','fecha','ciudad'
+        ));
     })->name('dashboard');
 });
 
+Route::middleware('web')->group(function () {
+    Route::get('registro', [AuthController::class, 'showRegistro'])
+        ->middleware('guest')
+        ->name('page.registro.form');
+
+    Route::post('registro', [AuthController::class, 'registro'])
+        ->middleware('guest')
+        ->name('page.registro');
+
+    Route::get('buscarCiudadAgendamientoRegistro', [PageController::class, 'buscarCiudadAgendamientoRegistro'])->name('page.buscarCiudadAgendamientoRegistro');
+});
+
 Route::group(['middleware' => ['auth']], function () {
+
+    Route::get('mi-panel', [PageController::class, 'vistaPanel'])->name('page.vistaPanel');
+
+    Route::get('agendamiento', [PageController::class, 'vistaAgendamiento'])->name('page.vistaAgendamiento');
+
+    Route::get('buscarCiudadAgendamiento', [PageController::class, 'buscarCiudadAgendamiento'])->name('page.buscarCiudadAgendamiento');
+
+    Route::post('agregarAgendamiento', [PageController::class, 'agregarAgendamiento'])->name('page.agregarAgendamiento');
+
+    Route::post('actualizarDatosUser', [AuthController::class, 'actualizarDatosUser'])->name('page.actualizarDatosUser');
+
+    Route::post('agregarDireccion', [AuthController::class, 'agregarDireccion'])->name('page.agregarDireccion');
+
+    Route::post('actualizarDireccionPrincipal', [AuthController::class, 'actualizarDireccionPrincipal'])->name('page.actualizarDireccionPrincipal');
+});
+
+Route::group(['middleware' => ['auth', 'superadmin']], function () {
 
     Route::get('agencias', [BackController::class, 'vistaAgencias'])->name('back.agencias');
 
@@ -145,10 +130,13 @@ Route::group(['middleware' => ['auth']], function () {
     Route::post('editarAgencias', [BackController::class, 'editarAgencias'])->name('back.editarAgencias');
 
     Route::post('eliminarAgencia', [BackController::class, 'eliminarAgencia'])->name('back.eliminarAgencia');
- 
 
     // AGENDAMIENTO
-    Route::get('agendamientos', [BackController::class, 'vistaAgendamientos'])->name('back.agendamientos');
+    Route::get('agendamientos_admin', [BackController::class, 'vistaAgendamientos'])->name('back.agendamientos');
+
+    Route::get('asignarChoferesDesdeBtn', [BackController::class, 'asignarChoferesDesdeBtn'])->name('back.asignarChoferesDesdeBtn');
+
+    Route::post('marcarEnviadosChoferWs', [BackController::class, 'marcarEnviadosChoferWs'])->name('back.marcarEnviados');
 
     Route::get('buscarAgendamientos', [BackController::class, 'buscarAgendamientos'])->name('back.buscarAgendamientos');
 

@@ -6,7 +6,7 @@
     }
     @media screen and (max-width: 991px) {
         .banner_nosotros {
-            height: 90px;
+            height: 65px;
         }
         .titulo_nosotros {
             text-align: center;
